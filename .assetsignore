@@ -1,0 +1,8 @@
+# Berkas yang tidak ikut tayang di Cloudflare (format sama dengan .gitignore)
+.git
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+README.md
