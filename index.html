@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Kebun Angka Tapo</title>
+<meta name="description" content="Game matematika awal untuk balita dengan pendekatan Singapore Math, berbahasa Indonesia dan bisa dimainkan offline.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#ffcf45" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#2c1140" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Tapo">
+<style>
+@font-face{font-family:"Baloo 2";src:url(fonts/baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light dark;--sky:light-dark(#ffcf45,#2c1140);--sky2:light-dark(#ffe58f,#51205f);--sun:light-dark(#fff6cf,#f7e6b0);--h1:light-dark(#9ccb4a,#2c5c46);--h2:light-dark(#4fa851,#1f4a3b);--h3:light-dark(#23804a,#14362d);--ink:light-dark(#3a1136,#fff3d6);
+--plum:#3a1136;--paper:#fffaf0;--line:#ead9bd;--red:#d42a3c;--leaf:#1c7a48}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(var(--sky),var(--sky2) 70%) fixed;color:var(--ink);font:500 17px/1.45 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select{font:inherit;color:inherit;touch-action:manipulation}
+button{border:0;cursor:pointer;user-select:none;-webkit-user-select:none}
+button:focus-visible,select:focus-visible{outline:4px solid #0b7285;outline-offset:3px}
+svg{display:block}[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+#land{position:fixed;inset:auto 0 0;width:100%;height:46vh;z-index:-1}
+main{min-height:100%;max-width:1060px;margin:auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column}
+.ic{width:100%;height:auto}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes bump{40%{transform:scale(1.3) rotate(-6deg)}}
+@keyframes no{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes swim{0%{transform:translateX(140px);opacity:0}}
+@keyframes breathe{50%{transform:scaleY(1.025)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<svg id="land" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="930" cy="110" r="0"/>
+<path d="M0 190Q220 40 470 170T900 130T1200 180V500H0z" fill="var(--h1)"/>
+<path d="M0 300Q260 170 560 290T1200 250V500H0z" fill="var(--h2)"/>
+<path d="M0 410Q340 310 700 400T1200 370V500H0z" fill="var(--h3)"/></svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb52e"/><stop offset="1" stop-color="#ee6a1f"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4505a"/><stop offset="1" stop-color="#b81730"/></linearGradient>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8d3f9c"/><stop offset="1" stop-color="#4b1758"/></linearGradient>
+<linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8a5a44"/><stop offset="1" stop-color="#5b3328"/></linearGradient>
+<symbol id="mangga" viewBox="0 0 100 100"><path d="M52 18C78 14 94 38 88 62 82 86 56 96 34 88 12 80 6 58 18 42 28 28 38 21 52 18z" fill="url(#gm)"/><path d="M24 46Q32 32 48 28" stroke="#ffe09a" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M52 20Q52 12 57 7" stroke="#6b4326" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M57 14Q74 0 92 12 76 24 57 14z" fill="#2f9150"/></symbol>
+<symbol id="rambutan" viewBox="0 0 100 100"><g stroke="#8fbf3a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M50 22Q46 10 52 4M30 28Q20 20 20 11M70 28Q82 22 82 11M18 46Q8 44 3 36M82 46Q94 44 97 35M16 64Q6 68 3 77M84 64Q95 68 97 77M28 80Q22 90 24 97M72 80Q80 88 78 97M50 86Q54 93 50 99"/></g><circle cx="50" cy="54" r="35" fill="url(#gr)"/><g stroke="#ffc2a0" stroke-width="4" stroke-linecap="round" fill="none"><path d="M34 44Q30 38 33 33M52 38Q50 32 54 27M42 60Q36 56 36 50M62 56Q60 50 64 45M54 74Q50 70 51 64M72 70Q70 64 74 60"/></g></symbol>
+<symbol id="manggis" viewBox="0 0 100 100"><circle cx="50" cy="58" r="37" fill="url(#gg)"/><path d="M22 58Q24 42 36 36" stroke="#c98ad4" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M50 34C38 40 22 34 22 24 34 16 44 20 50 26 56 20 66 16 78 24 78 34 62 40 50 34z" fill="#5fae4b"/><path d="M50 30C42 24 42 14 50 12 58 14 58 24 50 30z" fill="#3b8a3f"/><path d="M50 14V5" stroke="#6b4326" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="pisang" viewBox="0 0 100 100"><path d="M24 10C30 44 48 66 90 70 90 80 84 86 72 88 32 92 6 56 14 14z" fill="#ffd93b"/><path d="M14 14C6 56 32 92 72 88 40 84 18 56 20 12z" fill="#e8a91c"/><path d="M12 6h13l1 9-13 3zM88 69l7 4-3 9-8 2z" fill="#6b4326"/></symbol>
+<symbol id="semangka" viewBox="0 0 100 100"><path d="M4 34H96C94 66 74 88 50 88S6 66 4 34z" fill="#1f7f45"/><path d="M11 34H89C87 61 70 80 50 80S13 61 11 34z" fill="#e6f5c0"/><path d="M17 34H83C81 57 67 73 50 73S19 57 17 34z" fill="#ee3f50"/><g fill="#3a1136"><ellipse cx="36" cy="45" rx="3" ry="5"/><ellipse cx="50" cy="58" rx="3" ry="5"/><ellipse cx="64" cy="45" rx="3" ry="5"/></g></symbol>
+<symbol id="bebek" viewBox="0 0 100 100"><path d="M10 52Q22 60 40 52L66 50C92 50 94 84 62 88H36C12 88 6 70 10 52z" fill="#ffd93b"/><path d="M30 64Q48 58 62 66 56 80 40 78 30 74 30 64z" fill="#f0a81c"/><circle cx="66" cy="34" r="22" fill="#ffd93b"/><path d="M84 32Q98 32 98 39 94 45 82 43z" fill="#ee6a1f"/><circle cx="72" cy="29" r="4.5" fill="#3a1136"/><circle cx="73.500" cy="27.500" r="1.500" fill="#fff"/></symbol>
+<symbol id="kupu" viewBox="0 0 100 100"><path d="M48 48C36 12 8 10 6 30 4 48 24 56 48 52z" fill="#e0559a"/><path d="M52 48C64 12 92 10 94 30 96 48 76 56 52 52z" fill="#c93a82"/><path d="M48 52C24 52 14 66 22 80 34 92 46 76 48 56z" fill="#ff9ec7"/><path d="M52 52C76 52 86 66 78 80 66 92 54 76 52 56z" fill="#ee7fb0"/><circle cx="24" cy="32" r="7" fill="#ffe08a"/><circle cx="76" cy="32" r="7" fill="#ffe08a"/><path d="M50 36V78M50 38Q44 24 36 20M50 38Q56 24 64 20" stroke="#3a1136" stroke-width="6" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="muka" viewBox="0 0 120 120"><ellipse cx="28" cy="30" rx="14" ry="18" fill="#5b3328"/><ellipse cx="92" cy="30" rx="14" ry="18" fill="#5b3328"/><ellipse cx="28" cy="32" rx="7" ry="10" fill="#f0b9a0"/><ellipse cx="92" cy="32" rx="7" ry="10" fill="#f0b9a0"/><path d="M60 18C92 18 106 40 100 66 96 84 80 88 76 98 72 112 48 112 44 98 40 88 24 84 20 66 14 40 28 18 60 18z" fill="url(#gt)"/><g stroke="#ffe9c4" stroke-width="5" stroke-linecap="round"><path d="M50 25v8M60 23v12M70 25v8"/></g><circle cx="42" cy="56" r="8" fill="#2a100e"/><circle cx="78" cy="56" r="8" fill="#2a100e"/><circle cx="45" cy="53" r="3" fill="#fff"/><circle cx="81" cy="53" r="3" fill="#fff"/><ellipse cx="30" cy="71" rx="8" ry="5" fill="#e58a70"/><ellipse cx="90" cy="71" rx="8" ry="5" fill="#e58a70"/><path d="M46 84Q60 74 74 84 78 104 60 105 42 104 46 84z" fill="#a87560"/><ellipse cx="54" cy="91" rx="3" ry="4.500" fill="#3b1c16"/><ellipse cx="66" cy="91" rx="3" ry="4.500" fill="#3b1c16"/><path d="M50 109Q60 117 70 109" stroke="#3b1c16" stroke-width="4" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="tapo" viewBox="0 0 220 260"><ellipse cx="112" cy="246" rx="92" ry="12" fill="#00000030"/><path d="M52 150C30 190 34 246 74 246H150C190 246 194 190 170 150 150 124 72 124 52 150z" fill="url(#gt)"/><path d="M170 150C194 190 190 246 150 246H128C168 226 170 180 152 138z" fill="#472419"/><g stroke="#ffe9c4" stroke-width="8" stroke-linecap="round" fill="none"><path d="M50 184v16M58 214v10M170 184v16M163 214v10"/></g><ellipse cx="112" cy="200" rx="36" ry="38" fill="#a87560"/><ellipse cx="70" cy="240" rx="24" ry="13" fill="#472419"/><ellipse cx="152" cy="240" rx="24" ry="13" fill="#3a1b13"/><g fill="#ffe9c4"><circle cx="60" cy="241" r="3.500"/><circle cx="70" cy="244" r="3.500"/><circle cx="80" cy="241" r="3.500"/><circle cx="142" cy="241" r="3.500"/><circle cx="152" cy="244" r="3.500"/><circle cx="162" cy="241" r="3.500"/></g><use href="#mangga" x="76" y="158" width="72" height="72"/><path d="M62 166Q66 200 88 204M162 166Q158 200 136 204" stroke="#5b3328" stroke-width="19" stroke-linecap="round" fill="none"/><use href="#muka" x="27" y="0" width="170" height="170"/></symbol>
+<pattern id="pasir" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#ecd096"/><g fill="#b98d48"><circle cx="3" cy="4" r="1.200"/><circle cx="10" cy="2" r="1"/><circle cx="7" cy="9" r="1.200"/><circle cx="12" cy="11" r="1"/><circle cx="2" cy="12" r="1"/></g></pattern></defs></svg>
+
+<main>
+<style>
+#home{flex:1;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:8px 28px;align-items:center}
+#home header{align-self:end}#home h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;line-height:1}
+#home header p{margin-top:8px;max-width:26em}
+#hero{align-self:end;width:min(100%,300px);justify-self:center;transform-origin:bottom;animation:breathe 4s ease-in-out infinite}
+#menu{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#menu button{border-radius:26px;padding:8px 8px 10px;color:#fff;background:var(--c);box-shadow:0 7px 0 color-mix(in srgb,var(--c),#000 32%);font-weight:700;font-size:18px;line-height:1.15;display:flex;flex-direction:column;gap:7px}
+#menu button:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--c),#000 32%)}
+.pic{height:clamp(92px,17vw,140px);border-radius:19px;background:var(--paper);color:var(--plum);display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:3px;padding:8px;font-size:30px;width:100%}
+.pic .ic{width:27%;max-width:42px}.pic i{flex-basis:100%;height:0}
+.pips{display:flex;justify-content:center;gap:5px}.pips b{width:11px;height:11px;border-radius:50%;background:#ffffff4d}.pips b.on{background:#ffe08a}
+#kerak{grid-column:2;display:flex;align-items:center;gap:16px;text-align:left;background:#f3d9a8;color:var(--plum);border-radius:26px;padding:10px 18px;box-shadow:0 7px 0 #a8713a;line-height:1.2}#kerak svg{width:104px;flex:none}#kerak b{display:block;font-size:23px;font-weight:800}
+#ortu{grid-column:1/-1;justify-self:center;min-height:48px;padding:6px 22px;border-radius:99px;background:var(--plum);color:#fff3d6;font-weight:700}
+@media(max-width:640px){#home{grid-template-columns:minmax(0,1fr) 118px;align-content:center;gap:12px}#home header{align-self:center}#hero{grid-column:2;grid-row:1;width:118px}#kerak{grid-column:1/-1}#menu{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}.pic{height:92px}}
+</style>
+<section id="home">
+<header><h1>Kebun Angka Tapo</h1><p>Pilih gambar, lalu bantu Tapo si bayi tapir di kebun buahnya.</p></header>
+<svg id="hero" viewBox="0 0 220 260" role="img" aria-label="Tapo, bayi tapir yang memeluk mangga"><use href="#tapo"/></svg>
+<div id="menu"></div>
+<button id="kerak"><svg viewBox="0 0 80 50" aria-hidden="true"><path d="M2 40h76v8H2z" fill="#8a5227"/><rect x="6" y="8" width="20" height="32" rx="3" fill="#1c7a48"/><path d="M13 17l4-3v20" stroke="#f0d8a0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 20h22v20H31z" fill="#e8b878"/><path d="M36 12v24M42 10v26M48 13v23" stroke="#8a5227" stroke-width="4" stroke-linecap="round"/><g fill="#d42a3c"><circle cx="62" cy="34" r="5"/><circle cx="73" cy="34" r="5"/><circle cx="67" cy="25" r="5"/></g></svg><span><b>Rak Tapo</b>Bekerja sendiri dengan tenang</span></button>
+<button id="ortu">Untuk orang tua</button>
+</section>
+
+<style>
+#play{flex:1;display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rnd{width:58px;height:58px;flex:none;border-radius:50%;background:var(--plum);color:#fff3d6;display:grid;place-items:center}
+.rnd svg{width:30px;height:30px}
+#dots{display:flex;gap:6px}#dots span{width:36px;height:36px;border-radius:50%;background:#fffaf066;padding:4px}#dots .now{box-shadow:0 0 0 3px var(--plum);background:var(--paper)}
+.ask{display:flex;align-items:center;gap:10px}.ask>svg{width:74px;flex:none}
+#say{background:var(--paper);color:var(--plum);border-radius:22px 22px 22px 5px;padding:10px 18px;font-size:clamp(19px,3.2vw,25px);font-weight:700;line-height:1.2;flex:1}
+#stage{flex:1;min-height:250px;background:var(--paper);color:var(--plum);border-radius:30px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden;box-shadow:0 8px 0 #00000026}
+#act{min-height:100px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.num{width:92px;height:92px;border-radius:28px;background:var(--paper);color:var(--plum);font-size:56px;font-weight:800;line-height:1;box-shadow:0 7px 0 #c9a368;padding:6px 0 0}
+.num .ic{width:66px;margin:-6px auto 0}
+.num.off{opacity:.35;box-shadow:none;animation:no .25s 2}
+.num.yes{background:#ffe08a}
+.go{min-height:76px;padding:8px 30px;border-radius:38px;background:var(--red);color:#fff;font-weight:800;font-size:25px;box-shadow:0 7px 0 #8c1424;display:flex;align-items:center;gap:10px}
+.go svg{width:34px;height:34px}.go.alt{background:var(--plum);box-shadow:0 7px 0 #1d051b}
+.go:active,.num:active{transform:translateY(4px)}.go:disabled{background:#d9b9b4;color:#6d4a4c;box-shadow:none}
+.pile{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;max-width:560px}
+.pile button{background:none;padding:0;width:var(--s)}.pile button:nth-child(even){transform:translateY(8px)}.pile .gone{visibility:hidden}
+.frame{display:grid;grid-template-columns:repeat(5,clamp(48px,14vw,76px));border:4px solid var(--plum);border-radius:14px;overflow:hidden;background:#fff}
+.frame div{aspect-ratio:1;border:1.500px solid var(--line);padding:5px}
+.frame .ic,.in{animation:pop .3s}
+.bump{animation:bump .5s!important}
+.cover{position:relative}.lid{position:absolute;inset:0;border-radius:14px;background:var(--leaf);color:#fff;font-weight:700;font-size:20px;width:100%}
+.bond{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;justify-items:center;width:min(100%,430px)}
+.bond>svg{position:absolute;inset:0;width:100%;height:100%}
+.bond>div{position:relative;width:min(100%,158px);aspect-ratio:1;border-radius:50%;border:5px solid var(--plum);background:#fff;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:14px}
+.bond .all{grid-column:1/-1;width:104px;background:#ffe08a;font-size:58px;font-weight:800;line-height:1;padding:8px 0 0}
+.bond .ask2{border-style:dashed;border-color:var(--red)}
+.bond .ic{width:var(--w)}.bond em{position:absolute;bottom:-9px;right:-4px;min-width:44px;height:44px;border-radius:22px;background:var(--plum);color:#fff;font:800 27px/48px "Baloo 2",sans-serif;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:640px;align-self:stretch;margin:auto;flex:1}
+.two button{border-radius:26px;background:#fff;border:5px solid var(--line);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px;padding:12px;min-height:210px}
+.two button.yes{border-color:var(--leaf);background:#eaf6d8}.two button.off{opacity:.45;animation:no .25s 2}.two .ic{width:calc(var(--s)*var(--k,1))}@media(min-width:760px){.two{--k:1.4}}
+.match{display:grid;gap:8px 4px;width:100%;max-width:600px;justify-content:center}
+.match span{padding:3px;border-radius:12px}.match .x{background:#ffe08a}
+.seq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.seq span{width:clamp(54px,11vw,86px);aspect-ratio:1}.seq .q{border:4px dashed var(--red);border-radius:18px;display:grid;place-items:center;font-size:40px;font-weight:800;color:var(--red)}
+.scene{align-self:stretch;flex:1;margin:-16px;padding:16px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px}
+.pond{background:linear-gradient(#9adbe6,#4db4cc)}.grass{background:linear-gradient(#d6efa0,#93cd5c)}
+.scene span{width:var(--s)}.scene .new{animation:swim 1.100s .5s backwards}.scene .bye{opacity:.28;transition:opacity .8s;outline:3px dashed #3a1136;border-radius:16px}
+.unit{display:flex;justify-content:center}.unit b{width:clamp(27px,7.500vw,48px);aspect-ratio:1;border:3px solid var(--plum);margin-left:-3px;background:#ffb52e}.unit .b{background:#ee7fb0}.unit .bye{background:repeating-linear-gradient(45deg,#fff 0 5px,#d9c6d6 5px 9px)}
+.eq{font-size:clamp(34px,7vw,52px);font-weight:800;line-height:1}
+#end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#end>svg{width:min(52vw,230px)}#end h2{font-size:42px;font-weight:800;line-height:1}
+#tip{background:var(--paper);color:var(--plum);border-radius:22px;padding:14px 20px;max-width:32em}
+</style>
+<section id="play" hidden>
+<div class="bar"><button class="rnd" id="back" aria-label="Kembali ke kebun"><svg viewBox="0 0 30 30" fill="currentColor"><path d="M15 3 2 14h4v12h7v-8h4v8h7V14h4z"/></svg></button><div id="dots"></div><button class="rnd" id="again" aria-label="Dengar lagi"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 11h5l7-6v20l-7-6H4z" fill="currentColor" stroke-linejoin="round"/><path d="M20 11q3 4 0 8M24 7q6 8 0 16"/></svg></button></div>
+<div class="ask"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#muka"/></svg><div id="say" aria-live="polite"></div></div>
+<div id="stage"></div><div id="act"></div>
+</section>
+
+<section id="end" hidden><svg viewBox="0 0 220 260" aria-hidden="true"><use href="#tapo"/></svg><h2>Terima kasih!</h2><p id="res"></p><p id="tip"></p><div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button class="go" id="more">Main lagi</button><button class="go alt" id="done">Ke kebun</button></div></section>
+<style>
+body.tenang{background:light-dark(#f4dfb4,#2c1a2e)}.tenang #land{display:none}
+#rak,#kerja{flex:1;display:flex;flex-direction:column;gap:14px}
+#rak h2{font-size:clamp(30px,5vw,42px);font-weight:800;line-height:1}
+.shelf{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center}
+.shelf button{background:none;padding:0;font-weight:700;font-size:21px;line-height:1.15;color:#fff3d6}
+.shelf svg{width:min(100%,250px);margin:auto}.shelf span{display:block;background:#9a5f30;border-bottom:9px solid #6d3f1c;padding:12px 8px 10px}
+@media(max-width:640px){.shelf{grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}.shelf svg{height:138px}.shelf span{border-radius:8px;padding:7px}}
+#ket{flex:1;text-align:center;font-size:clamp(18px,3vw,24px);font-weight:700;line-height:1.2}
+#meja{flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:center}
+.opsi{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.opsi button{min-width:54px;min-height:54px;padding:4px 14px;border-radius:16px;background:var(--paper);color:var(--plum);font-size:25px;font-weight:700;line-height:1}
+.opsi [aria-pressed=true]{background:var(--plum);color:#fff3d6}.opsi .txt{font-size:18px}
+#papan{width:min(100%,46vh,420px);min-width:min(100%,250px);background:var(--leaf);border-radius:26px;touch-action:none;box-shadow:0 8px 0 #0f4a2b}
+.bins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:760px;touch-action:pan-y}
+.bin{background:#e8b878;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:5px;color:var(--plum)}
+.bin button{color:var(--plum);border-radius:10px}.bin .nm{background:var(--paper);font-size:32px;font-weight:800;line-height:1;padding:9px 0 3px;min-height:46px}
+.bin .slot{background:#c98f50;min-height:94px;flex:1;width:100%;padding:5px 2px;position:relative;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-end;justify-content:center}
+.bins.koin .bin{background:none;padding:0}.bins.koin .nm{box-shadow:0 3px 0 #c9a368}
+.bins.koin .slot{background:#ffffff40;display:grid;grid-template-columns:auto auto;gap:4px 6px;align-content:start;padding:7px 2px;min-height:clamp(136px,34vw,172px)}
+.bins.koin.few .slot{min-height:clamp(110px,30vw,150px)}
+.bin .min{background:#ffffff70;min-height:44px;font-size:28px;font-weight:800;line-height:1}
+.gel{width:9px;height:42px;border-radius:5px;background:linear-gradient(90deg,#fff0cf,#d9a860);box-shadow:0 0 0 1.500px #7a4a22;pointer-events:none}
+.kn{width:clamp(20px,5.400vw,28px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4707a,#c81f35 60%);box-shadow:0 2px 0 #8c1424;pointer-events:none}
+.kn.solo{grid-column:1/-1;justify-self:center}
+.jari{position:absolute;left:calc(50% - 5px);top:0;width:10px;height:14px;border-radius:6px;background:var(--plum);pointer-events:none}
+.tray{order:-1;width:100%;max-width:760px;min-height:74px;background:#9a5f30;border:6px solid #6d3f1c;border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-content:center;touch-action:none;cursor:grab}
+.ghost{position:fixed;z-index:9;transform:translate(-50%,-70%) scale(1.500)}
+</style>
+<section id="rak" hidden><div class="bar"><button class="rnd" id="rkb" aria-label="Kembali ke kebun"><svg viewBox="0 0 30 30" fill="currentColor"><path d="M15 3 2 14h4v12h7v-8h4v8h7V14h4z"/></svg></button><h2>Rak Tapo</h2><span style="width:58px"></span></div>
+<div class="shelf">
+<button id="r-amp"><svg viewBox="0 0 240 170" aria-hidden="true"><rect x="72" y="14" width="104" height="156" rx="12" fill="#0f4a2b"/><rect x="66" y="10" width="104" height="156" rx="12" fill="#1c7a48"/><path d="M94 52C106 28 142 30 141 62 140 82 124 86 112 86 134 86 147 96 146 116 144 148 104 150 90 128" stroke="#ecd096" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Angka ampelas</span></button>
+<button id="r-gel"><svg viewBox="0 0 240 170" aria-hidden="true"><path d="M20 60H220V170H20z" fill="#e8b878"/><path d="M28 94H82V162H28zM93 94H147V162H93zM158 94H212V162H158z" fill="#b57a3f"/><g stroke="#fff0cf" stroke-width="9" stroke-linecap="round"><path d="M120 78v78M176 80v76M194 76v80"/></g><path d="M20 60H220V92H20z" fill="#fffaf0"/><g font-size="30" font-weight="800" fill="#3a1136" text-anchor="middle"><text x="55" y="87">0</text><text x="120" y="87">1</text><text x="185" y="87">2</text></g></svg><span>Kotak gelendong</span></button>
+<button id="r-koin"><svg viewBox="0 0 240 170" aria-hidden="true"><g fill="#fffaf0"><rect x="24" y="22" width="54" height="52" rx="9"/><rect x="93" y="22" width="54" height="52" rx="9"/><rect x="162" y="22" width="54" height="52" rx="9"/></g><g font-size="38" font-weight="800" fill="#3a1136" text-anchor="middle"><text x="51" y="62">1</text><text x="120" y="62">2</text><text x="189" y="62">3</text></g><g fill="#d42a3c"><circle cx="51" cy="98" r="12"/><circle cx="106" cy="98" r="12"/><circle cx="134" cy="98" r="12"/><circle cx="175" cy="98" r="12"/><circle cx="203" cy="98" r="12"/><circle cx="189" cy="128" r="12"/></g></svg><span>Kartu dan koin</span></button>
+</div></section>
+<section id="kerja" hidden><div class="bar"><button class="rnd" id="kjb" aria-label="Kembali ke rak"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 15H6M14 6l-9 9 9 9"/></svg></button><p id="ket" aria-live="polite"></p><button class="rnd" id="kjs" aria-label="Dengar lagi"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 11h5l7-6v20l-7-6H4z" fill="currentColor" stroke-linejoin="round"/><path d="M20 11q3 4 0 8M24 7q6 8 0 16"/></svg></button></div>
+<div id="meja"></div></section>
+</main>
+
+<style>
+dialog{border:0;border-radius:26px;background:var(--paper);color:var(--plum);width:min(680px,calc(100% - 24px));max-height:92dvh;padding:22px;overflow:auto}
+dialog::backdrop{background:#1d051bb3}
+dialog h2{font-size:32px;font-weight:800;line-height:1.05}dialog h3{font-size:20px;font-weight:700;margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:4px 14px;align-items:center;padding:10px 0;border-top:2px solid var(--line)}.row strong{display:block;line-height:1.2}.row span{font-size:15px}
+dialog select,dialog .sm{min-height:46px;border-radius:14px;border:2px solid var(--plum);background:#fff;color:var(--plum);padding:4px 12px;font-size:16px;width:100%}
+dialog .sm{width:auto;font-weight:700}.foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.foot #tutup{background:var(--plum);color:#fff}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Untuk orang tua</h2>
+<p style="margin-top:8px">Singapore Math mengenalkan angka bertahap: benda yang disentuh, lalu gambar, baru simbol. Setiap permainan di sini mengikuti urutan itu. Tidak ada batas waktu dan jawaban keliru tidak dihukum.</p>
+<h3>Tingkat tiap permainan</h3><p style="margin-bottom:8px">Satu ronde berisi 5 soal. Tingkat naik sendiri bila 4 soal atau lebih benar di percobaan pertama, dan turun bila paling banyak 1.</p>
+<div id="lv"></div>
+<h3>Rak Tapo</h3><p>Terinspirasi material Montessori: tanpa skor, tanpa pujian, dan tanpa batas ulangan. Tunjukkan sekali dengan pelan, lalu biarkan anak bekerja. Kalau ada yang keliru, tunggu dulu: jumlah gelendong dan koin selalu pas, jadi sisa atau kekurangan akan terlihat sendiri. Menyentuh angka akan menghitung isinya. Material kayu dan ampelas yang asli tetap lebih baik bila tersedia.</p>
+<h3>Cara menemani</h3><p>Main satu atau dua ronde saja, lalu ulangi idenya dengan benda nyata seperti sendok atau buah. Tanyakan “Kok tahu?” supaya anak bercerita. Untuk usia 2–4 tahun, WHO menyarankan waktu layar paling lama 1 jam sehari, lebih sedikit lebih baik.</p>
+<p id="vo" style="margin-top:10px"></p>
+<div class="foot"><button class="sm" id="tutup">Tutup</button><button class="sm" id="snd"></button><button class="sm" id="reset">Hapus kemajuan</button></div></dialog>
+
+<script>{
+const $=i=>document.getElementById(i),W=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh'];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],cap=s=>s[0].toUpperCase()+s.slice(1);
+const mix=a=>{a=[...a];for(let i=a.length;i-->1;){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 100 100" aria-hidden="true"><use href="#${n}"/></svg>`,rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const FR=['mangga','rambutan','manggis','pisang','semangka'],MAX=[0,3,5,10];
+const arrow='<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h19M16 6l9 9-9 9"/></svg>';
+let S={lv:{},st:{},snd:true},C=null,K=null,tok=0,AC;
+try{const o=JSON.parse(localStorage.getItem('tapo1'));if(o)S={...S,...o}}catch{}
+const save=()=>{try{localStorage.setItem('tapo1',JSON.stringify(S))}catch{}},lvl=g=>S.lv[g]||1;
+
+/* suara */
+const syn=window.speechSynthesis,voice=()=>{const v=[...(syn?.getVoices()||[])].sort((a,b)=>b.localService-a.localService);return v.find(x=>/^(id|in)\b/i.test(x.lang))||v.find(x=>/^ms/i.test(x.lang))};
+syn?.getVoices();
+const speak=t=>{if(!S.snd||!syn)return;try{syn.cancel();const v=voice();if(!v&&syn.getVoices().length)return;const u=new SpeechSynthesisUtterance(t);u.lang=v?.lang||'id-ID';if(v)u.voice=v;u.rate=.88;u.pitch=1.15;syn.speak(u)}catch{}};
+const tone=(...fs)=>{if(!S.snd)return;try{AC??=new (window.AudioContext||window.webkitAudioContext)();AC.resume();fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.32)})}catch{}};
+const say=(t,s)=>{$('say').textContent=t;speak(s||t)};
+const later=(ms,f)=>{const k=tok;setTimeout(()=>k===tok&&f(),ms)};
+/* menghitung bersama: sorot satu per satu */
+const countUp=(sel,then)=>{const e=[...document.querySelectorAll(sel)];e.forEach((x,i)=>later(700*i,()=>{x.classList.remove('bump');void x.getBoundingClientRect();x.classList.add('bump');speak(W[i+1]);tone(330+i*35)}));later(700*e.length+300,then||(()=>{}))};
+const frame=(n,f,m)=>`<div class="frame">${rep(m>5?10:5,i=>`<div>${i<n?ic(f,'cnt'):''}</div>`)}</div>`;
+const near=(n,m)=>{const a=[];for(let i=1;i<=Math.max(3,m);i++)if(i!==n)a.push(i);a.sort((x,y)=>Math.abs(x-n)-Math.abs(y-n)||Math.random()-.5);return mix([n,...a.slice(0,2)])};
+
+const win=t=>{if(C.done)return;C.done=true;if(!C.miss)C.ok++;tone(523,659,784);say(t);dots();$('act').innerHTML=`<button class="go" id="next" aria-label="Lanjut">Lanjut ${arrow}</button>`;$('next').onclick=next};
+const miss=()=>{C.miss++;tone(260,220)};
+const choose=(q,sel,ok,opt)=>{$('act').innerHTML=near(q.n,q.m).map(n=>`<button class="num" data-n="${n}">${n}</button>`).join('');
+ $('act').querySelectorAll('.num').forEach(b=>b.onclick=()=>{tok++;if(+b.dataset.n===q.n)return ok();b.classList.add('off');b.disabled=true;miss();opt?.();say('Yuk, hitung bersama.');later(1300,()=>countUp(sel,()=>say('Jadi, ada berapa?')))})};
+
+const G={
+hitung:{t:'Hitung buah',c:'#d42a3c',p:`1 2 3<i></i>${ic('mangga')+ic('mangga')+ic('mangga')}`,why:'Satu sentuhan untuk satu benda (korespondensi satu-satu).',tip:'Di rumah: minta anak mengambil 3 sendok sambil menghitung satu per satu.',
+ make:l=>({n:l>2?R(5,10):R(l>1?2:1,MAX[l]),m:MAX[l],f:pick(FR)}),
+ draw(q){let k=0;$('act').innerHTML='';$('stage').innerHTML=`<div class="pile" style="--s:${q.n>5?56:82}px">${rep(q.n,()=>`<button aria-label="${q.f}">${ic(q.f)}</button>`)}</div>${frame(0,q.f,q.m)}`;
+  say(`Sentuh ${q.f} satu per satu.`);const cells=$('stage').querySelectorAll('.frame div');
+  $('stage').querySelectorAll('.pile button').forEach(b=>b.onclick=()=>{if(b.classList.contains('gone'))return;b.classList.add('gone');cells[k].innerHTML=ic(q.f,'cnt');k++;tone(330+k*35);$('say').textContent=cap(W[k]);speak(W[k]);
+   if(k===q.n)later(900,()=>{$('stage').querySelector('.pile').remove();say(`Ada berapa ${q.f}?`);choose(q,'.cnt',()=>{$('stage').insertAdjacentHTML('beforeend',`<div class="eq in">${q.n}</div>`);win(`Betul, ada ${W[q.n]}!`)})})})}},
+kilat:{t:'Lihat cepat',c:'#0b7285',p:rep(5,i=>`<svg class="ic" style="width:17%" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.500" fill="${i<4?'#0b7285':'#fff'}" stroke="#0b7285" stroke-width="2"/></svg>`),why:'Mengenali jumlah tanpa menghitung (subitizing) dengan kotak lima dan kotak sepuluh.',tip:'Di rumah: tunjukkan jari sebentar lalu sembunyikan. Tanya, “Tadi berapa?”',
+ make:l=>({n:R(1,MAX[l]),m:MAX[l],f:pick(FR),l}),
+ draw(q){$('stage').innerHTML=`<div class="cover">${frame(q.n,q.f,q.m)}</div>`;const cv=$('stage').firstChild,open=()=>cv.querySelector('.lid')?.remove(),
+  hide=ms=>later(ms,()=>{cv.insertAdjacentHTML('beforeend','<button class="lid">Intip lagi</button>');cv.lastChild.onclick=()=>{open();tone(440);hide(2500)}});
+  say(q.l>1?'Lihat baik-baik! Ada berapa?':'Ada berapa buah?');
+  choose(q,'.cnt',()=>{open();$('stage').insertAdjacentHTML('beforeend',`<div class="eq in">${q.n}</div>`);const s=q.n>5&&q.n<10?` Lima dan ${W[q.n-5]}.`:q.n===10?' Kotaknya penuh.':'';win(`Betul, ${W[q.n]}!${s}`)},open);
+  if(q.l>1)hide(3500)}},
+pasang:{t:'Pasangan angka',c:'#6b2a78',p:`<svg viewBox="0 0 120 90" style="height:100%"><path d="M60 24 30 66M60 24l30 42" stroke="#3a1136" stroke-width="5"/><circle cx="60" cy="22" r="19" fill="#ffe08a" stroke="#3a1136" stroke-width="4"/><circle cx="28" cy="66" r="19" fill="#fff" stroke="#3a1136" stroke-width="4"/><circle cx="92" cy="66" r="19" fill="#fff" stroke="#d42a3c" stroke-width="4" stroke-dasharray="7 5"/><g font-size="26" font-weight="800" fill="#3a1136" text-anchor="middle"><text x="60" y="31">5</text><text x="28" y="75">3</text><text x="92" y="75" fill="#d42a3c">?</text></g></svg>`,why:'Satu angka tersusun dari dua bagian (number bond), dasar penjumlahan dan pengurangan.',tip:'Di rumah: bagi 5 anggur ke dua piring. Coba cara membagi yang berbeda.',
+ make:l=>{const n=l>2?R(6,10):l>1?R(4,5):R(2,3);return{n,a:R(1,n-1),f:pick(FR)}},
+ draw(q){let b=0;const w=n=>n<2?'56%':n<5?'42%':'29%',kill=()=>{const p=$('pt');p.style.setProperty('--w',w(b));p.innerHTML=rep(b,()=>ic(q.f,'cnt'))+`<em>${b||'?'}</em>`;$('min').disabled=$('cek').disabled=!b};
+  $('stage').innerHTML=`<div class="bond"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 22 25 72M50 22l25 50" stroke="#3a1136" stroke-width="5" vector-effect="non-scaling-stroke"/></svg><div class="all">${q.n}</div><div style="--w:${w(q.a)}">${rep(q.a,()=>ic(q.f,'cnt'))}<em>${q.a}</em></div><div class="ask2" id="pt"></div></div>`;
+  $('act').innerHTML=`<button class="num" id="min" aria-label="Kurangi satu">−</button><button class="num" id="plus" aria-label="Tambah satu ${q.f}">${ic(q.f)}</button><button class="go" id="cek">Sudah pas</button>`;kill();
+  say(`Tapo mau ${W[q.n]} ${q.f}. Sudah ada ${W[q.a]}. Sentuh ${q.f} untuk menambah.`);
+  $('plus').onclick=()=>{tok++;if(b<9){b++;kill();tone(330+b*35);speak(W[b])}};$('min').onclick=()=>{tok++;if(b){b--;kill();tone(300)}};
+  $('cek').onclick=()=>{tok++;const s=q.a+b;if(s===q.n){$('stage').insertAdjacentHTML('beforeend',`<div class="eq in">${q.a} + ${b} = ${q.n}</div>`);return win(`Pas! ${cap(W[q.a])} dan ${W[b]} jadi ${W[q.n]}.`)}
+   miss();say('Yuk, hitung semuanya.');later(1300,()=>countUp('.cnt',()=>say(`Kita mau ${W[q.n]}. ${s<q.n?'Masih kurang, tambah lagi.':'Kelebihan, kurangi ya.'}`)))}}},
+banding:{t:'Mana lebih banyak',c:'#c2500a',p:`${ic('rambutan')+ic('rambutan')+ic('rambutan')}<i></i>${ic('manggis')}`,why:'Membandingkan dua kumpulan dengan memasangkan benda satu-satu.',tip:'Di rumah: jajarkan sepatu ayah dan sepatu anak. Mana yang lebih banyak?',
+ make:l=>{let a,b;do{a=R(1,l>2?10:l>1?5:4);b=R(1,l>2?10:l>1?5:4)}while(Math.abs(a-b)<(l>1?1:2)||Math.abs(a-b)>4);const[f,g]=mix(FR);return{a,b,f,g,more:l<2||Math.random()<.6}},
+ draw(q){const k=q.more?'banyak':'sedikit',s=Math.max(q.a,q.b)>6?34:Math.max(q.a,q.b)>4?44:56;$('act').innerHTML='';
+  $('stage').innerHTML=`<div class="two" style="--s:${s}px"><button aria-label="${q.a} ${q.f}">${rep(q.a,()=>ic(q.f))}</button><button aria-label="${q.b} ${q.g}">${rep(q.b,()=>ic(q.g))}</button></div>`;say(`Mana yang lebih ${k}?`);
+  const line=()=>{const m=Math.max(q.a,q.b),lo=Math.min(q.a,q.b),r=(n,f)=>rep(m,i=>`<span class="${i>=lo&&i<n?'x':''}">${i<n?ic(f):''}</span>`);return`<div class="match" style="grid-template-columns:repeat(${m},minmax(0,58px))">${r(q.a,q.f)}${r(q.b,q.g)}</div>`};
+  $('stage').querySelectorAll('.two button').forEach((b,i)=>b.onclick=()=>{if(C.done)return;const good=(i?q.b>q.a:q.a>q.b)===q.more;if(good){const[x,y,f]=i?[q.b,q.a,q.g]:[q.a,q.b,q.f];$('stage').innerHTML=line()+`<div class="eq in">${q.a} dan ${q.b}</div>`;return win(`Betul, ${f} lebih ${k}. Bedanya ${W[Math.abs(x-y)]}.`)}
+   b.classList.add('off');b.disabled=true;miss();$('stage').querySelector('.match')||$('stage').insertAdjacentHTML('beforeend',line());say(`Kita jajarkan, ya. Mana yang lebih ${k}?`)})}},
+pola:{t:'Lanjutkan pola',c:'#1c7a48',p:ic('pisang')+ic('manggis')+ic('pisang')+`<i></i>${ic('manggis')}<span style="width:27%;max-width:42px;color:#d42a3c;font-weight:800;text-align:center">?</span>`,why:'Menemukan bagian yang berulang dan menebak kelanjutannya.',tip:'Di rumah: tepuk, lompat, tepuk, lompat. Lalu tanya, “Habis ini apa?”',
+ make:l=>{const u=pick(l>2?['ABC','AABB','ABBC']:l>1?['ABB','AAB','ABC']:['AB']),f=mix(FR),n=l>2?u.length*2+1:l>1?7:6;return{s:Array.from({length:n},(_,i)=>f['ABC'.indexOf(u[i%u.length])]),k:l>2?R(u.length,n-1):n-1,o:mix(f.slice(0,3))}},
+ draw(q){const a=q.s[q.k];$('stage').innerHTML=`<div class="seq">${q.s.map((f,i)=>i===q.k?'<span class="q">?</span>':`<span class="cnt">${ic(f)}</span>`).join('')}</div>`;
+  say(q.k===q.s.length-1?'Habis ini buah apa?':'Buah apa yang hilang?');$('act').innerHTML=q.o.map(f=>`<button class="num" data-f="${f}" aria-label="${f}">${ic(f)}</button>`).join('');
+  const read=(end)=>{const e=[...$('stage').querySelectorAll('.seq span')];e.forEach((x,i)=>later(650*i,()=>{if(i===q.k&&!C.done)return;x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump');speak(q.s[i])}));end&&later(650*e.length+300,end)};
+  $('act').querySelectorAll('.num').forEach(b=>b.onclick=()=>{tok++;if(b.dataset.f===a){const e=$('stage').querySelector('.q');e.className='in';e.innerHTML=ic(a);win(`Betul, ${a}!`);return later(1500,()=>read())}
+   b.classList.add('off');b.disabled=true;miss();say('Yuk, baca polanya bersama.');later(1500,()=>read(()=>say('Jadi, buah apa?')))})}},
+cerita:{t:'Cerita Tapo',c:'#b0286f',p:`${ic('bebek')+ic('bebek')}<span style="font-weight:800">+</span>${ic('bebek')}`,why:'Cerita tambah dan kurang, lalu digambar sebagai deretan balok (bar model).',tip:'Di rumah: ceritakan saat makan. “Ada 3 biskuit, dimakan 1. Tinggal berapa?”',
+ make:l=>{const m=MAX[l],add=l<2||Math.random()<.55,t=l>2?R(5,10):R(l>1?3:2,m),b=l<2?1:R(1,Math.min(l>2?4:3,t-1));return{add,a:add?t-b:t,b,n:add?t:t-b,m,w:pick(['bebek','kupu'])}},
+ draw(q){const nm=q.w==='kupu'?'kupu-kupu':'bebek',tp=q.w==='kupu'?'di taman':'di kolam',t=Math.max(q.a,q.n);
+  $('stage').innerHTML=`<div class="scene ${q.w==='kupu'?'grass':'pond'}" style="--s:${t>5?60:86}px">${rep(t,i=>`<span class="${q.add&&i>=q.a?'new cnt':!q.add&&i>=q.n?'go2':'cnt'}">${ic(q.w)}</span>`)}</div>`;
+  say(q.add?`Ada ${W[q.a]} ${nm} ${tp}. Datang ${W[q.b]} lagi. Sekarang ada berapa?`:`Ada ${W[q.a]} ${nm} ${tp}. ${cap(W[q.b])} pergi. Tinggal berapa?`);
+  if(!q.add)later(1800,()=>$('stage').querySelectorAll('.go2').forEach(e=>e.classList.add('bye')));
+  choose(q,'.scene .cnt',()=>{$('stage').querySelectorAll('.go2').forEach(e=>e.classList.add('bye'));$('stage').insertAdjacentHTML('beforeend',`<div class="unit in" style="margin-top:14px">${rep(t,i=>`<b class="${i>=(q.add?q.a:q.n)?(q.add?'b':'bye'):''}"></b>`)}</div><div class="eq in">${q.a} ${q.add?'+':'−'} ${q.b} = ${q.n}</div>`);win(`Betul! ${q.add?'Sekarang ada':'Tinggal'} ${W[q.n]} ${nm}.`)},()=>$('stage').querySelectorAll('.go2').forEach(e=>e.classList.add('bye')))}}
+};
+
+const show=v=>{document.body.classList.toggle('tenang',v==='rak'||v==='kerja');for(const i of['home','play','end','rak','kerja'])$(i).hidden=i!==v;scrollTo(0,0)};
+const dots=()=>{$('dots').innerHTML=rep(5,i=>`<span class="${i===C.i&&!C.done?'now':''}">${i<C.i+(C.done?1:0)?ic('mangga'):''}</span>`)};
+const home=()=>{tok++;syn?.cancel();C=K=null;$('menu').innerHTML=Object.entries(G).map(([k,g])=>`<button id="g-${k}" style="--c:${g.c}"><span class="pic" aria-hidden="true">${g.p}</span>${g.t}<span class="pips" role="img" aria-label="Tingkat ${lvl(k)} dari 3">${rep(3,i=>`<b class="${i<lvl(k)?'on':''}"></b>`)}</span></button>`).join('');
+ for(const k in G)$('g-'+k).onclick=()=>begin(k);show('home')};
+const ask=()=>{tok++;C.done=false;C.miss=0;show('play');dots();G[C.g].draw(C.q)};
+const fresh=()=>{let q,n=0;const p=JSON.stringify(C.q);do q=G[C.g].make(C.l);while(JSON.stringify(q)===p&&n++<9);C.q=q};
+const begin=g=>{C={g,i:0,ok:0,l:lvl(g),q:null};tone(440,554);fresh();ask()};
+const next=()=>{if(++C.i<5){fresh();return ask()}tok++;const g=C.g,l=C.l,n=C.ok>3?Math.min(3,l+1):C.ok<2?Math.max(1,l-1):l;S.lv[g]=n;S.st[g]=(S.st[g]||0)+1;save();show('end');tone(523,659,784,1047);
+ $('res').textContent=n>l?'Keranjang Tapo penuh. Ronde berikutnya sedikit lebih menantang.':'Keranjang Tapo penuh.';$('tip').textContent=G[g].tip;speak('Terima kasih! Keranjang Tapo penuh.');$('more').onclick=()=>begin(g)};
+$('back').onclick=$('done').onclick=home;$('again').onclick=()=>speak($('say').textContent);
+
+const panel=()=>{$('lv').innerHTML=Object.entries(G).map(([k,g])=>`<div class="row"><label for="l-${k}"><strong>${g.t}</strong><span>${g.why} ${S.st[k]?`Sudah ${S.st[k]} ronde.`:'Belum dimainkan.'}</span></label><select id="l-${k}">${(k==='pola'?['Pola AB','Pola ABB','Pola ABBC']:['Mudah','Sampai 5','Sampai 10']).map((t,i)=>`<option value="${i+1}"${lvl(k)===i+1?' selected':''}>${t}</option>`).join('')}</select></div>`).join('');
+ for(const k in G)$('l-'+k).onchange=e=>{S.lv[k]=+e.target.value;save()};
+ $('snd').textContent=S.snd?'Matikan suara':'Nyalakan suara';$('reset').textContent='Hapus kemajuan';delete $('reset').dataset.y;
+ $('vo').textContent=voice()?'':'Suara bahasa Indonesia belum ditemukan di perangkat ini. Bacakan kalimatnya untuk anak, atau pasang suara Indonesia di pengaturan text-to-speech perangkat.'};
+$('ortu').onclick=()=>{panel();$('dlg').showModal();$('dlg').scrollTop=0};$('tutup').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{if(!C)home()};
+$('snd').onclick=()=>{S.snd=!S.snd;syn?.cancel();save();panel()};
+$('reset').onclick=e=>{if(!e.target.dataset.y){e.target.dataset.y=1;e.target.textContent='Yakin? Sentuh lagi';return}S.lv={};S.st={};save();panel()};
+
+/* Rak Tapo: kerja mandiri, tanpa skor */
+const ket=t=>{$('ket').textContent=t;speak(t)};
+const rak=()=>{tok++;syn?.cancel();K={v:'rak'};show('rak')};
+const JEJAK=[['M100 30C45 30 40 90 40 130S55 230 100 230S160 170 160 130S155 30 100 30'],['M65 75L110 30V230'],['M45 85C45 10 155 10 150 85C147 135 70 180 45 230H160'],['M50 55C75 15 150 20 148 75C146 115 110 122 88 122C125 122 158 135 156 178C153 240 70 245 44 200'],['M115 30L40 165H165','M125 105V230'],['M65 35L55 120C90 95 155 105 155 165C155 240 75 245 45 205','M65 35H150'],['M135 32C80 60 45 120 45 170C45 250 155 250 155 172C155 110 65 105 47 165'],['M45 35H155C120 90 95 150 85 230'],['M145 65C130 15 55 20 57 75C60 130 155 120 155 180C155 245 45 245 45 180C45 125 140 130 145 65'],['M150 75C140 15 48 20 50 85C52 145 140 140 150 75C152 130 145 190 130 230']];
+const ampelas=()=>{const d=K.d??=1;show('kerja');
+ $('meja').innerHTML=`<svg id="papan" viewBox="0 0 200 260" role="img" aria-label="Angka ${d}"><g fill="none" stroke-linecap="round" stroke-linejoin="round">${JEJAK[d].map(p=>`<path d="${p}" stroke="url(#pasir)" stroke-width="30"/>`).join('')}${JEJAK[d].map(p=>`<path class="jj" d="${p}" stroke="#d42a3c" stroke-width="13" visibility="hidden"/>`).join('')}</g><circle id="titik" r="13" fill="#fffaf0" stroke="#3a1136" stroke-width="5"/></svg><div class="opsi">${rep(10,i=>`<button data-d="${i}" aria-pressed="${i===d}" aria-label="Angka ${W[i]}">${i}</button>`)}<button class="txt" id="ulang">Ulangi</button></div>`;
+ const sv=$('papan'),pp=[...sv.querySelectorAll('.jj')],tt=$('titik');let k=0,at=0,last=null,pts;
+ const setup=()=>{const p=pp[k],L=p.getTotalLength(),n=Math.round(L/4);pts=Array.from({length:n+1},(_,i)=>p.getPointAtLength(L*i/n));at=0;p.style.strokeDasharray=`0 ${L+50}`;p.L=L;draw()};
+ const draw=()=>{const p=pp[k];if(at){p.setAttribute('visibility','visible');p.style.strokeDasharray=`${p.L*at/(pts.length-1)} ${p.L+50}`}tt.setAttribute('cx',pts[at].x);tt.setAttribute('cy',pts[at].y)};
+ const pos=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse());return{x:q.x,y:q.y}};
+ const step=q=>{if(k>=pp.length)return;let b=-1,m=32;for(let i=at;i<=Math.min(at+9,pts.length-1);i++){const h=Math.hypot(pts[i].x-q.x,pts[i].y-q.y);if(h<m){m=h;b=i}}
+  if(b<=at)return;at=b;try{navigator.vibrate?.(8)}catch{}if(at>=pts.length-4){at=pts.length-1;draw();if(++k<pp.length){setup();last=null}else{tt.setAttribute('visibility','hidden');$('ket').textContent=cap(W[d]);speak(W[d])}}else draw()};
+ const go=e=>{if(!last)return;const q=pos(e),n=Math.max(1,Math.ceil(Math.hypot(q.x-last.x,q.y-last.y)/6)),a=last;for(let i=1;i<=n&&last;i++)step({x:a.x+(q.x-a.x)*i/n,y:a.y+(q.y-a.y)*i/n});if(last)last=q};
+ sv.onpointerdown=e=>{e.preventDefault();try{sv.setPointerCapture(e.pointerId)}catch{}last=pos(e);step(last)};sv.onpointermove=e=>{for(const c of e.getCoalescedEvents?.()||[])go(c);go(e)};sv.onpointerup=sv.onpointercancel=()=>last=null;
+ setup();$('meja').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{K.d=+b.dataset.d;ampelas();speak(W[K.d])});$('ulang').onclick=ampelas;$('ket').textContent='Telusuri angkanya dengan jari.'};
+
+/* Kotak gelendong dan kartu-koin: wadah berangka + nampan yang isinya pas */
+const wadah=()=>{const koin=K.r==='koin',nums=Array.from({length:K.big?10:5},(_,i)=>i+(koin?1:0)),tot=nums.reduce((a,b)=>a+b,0),bj=c=>`<i class="${koin?'kn':'gel'} ${c||''}"></i>`;
+ if(K.n?.length!==nums.length)K.n=nums.map(()=>0);
+ const left=()=>tot-K.n.reduce((a,b)=>a+b,0);show('kerja');
+ $('meja').innerHTML=`<div class="bins ${koin?'koin':''} ${K.big?'':'few'}">${nums.map((v,i)=>`<div class="bin" data-bin="${i}"><button class="nm" data-i="${i}" aria-label="Hitung isi ${W[v]}">${v}</button><button class="slot" aria-label="Tambah ke ${W[v]}"></button><button class="min" data-i="${i}" aria-label="Kembalikan satu dari ${W[v]}">−</button></div>`).join('')}</div><div class="tray" data-bin="-1" role="img"></div><div class="opsi"><button class="txt" id="kcl" aria-pressed="${!K.big}">${koin?'1–5':'0–4'}</button><button class="txt" id="bsr" aria-pressed="${!!K.big}">${koin?'1–10':'0–9'}</button><button class="txt" id="ulang">Ulangi</button></div>`;
+ const m=$('meja'),bin=[...m.querySelectorAll('.bin')],tray=m.querySelector('.tray');let g=null;
+ const upd=i=>{if(i>=0){const c=K.n[i];bin[i].querySelector('.slot').innerHTML=rep(c,j=>bj(j===c-1&&c%2?'solo':''));bin[i].querySelector('.min').style.visibility=c?'':'hidden'}const l=left()-(g?.el?1:0);tray.innerHTML=rep(l,()=>bj());tray.setAttribute('aria-label',`Nampan berisi ${l} ${koin?'koin':'gelendong'}`)};
+ const add=i=>{if(left()<1||K.n[i]>9)return;tok++;K.n[i]++;upd(i);tone(300);if(left())speak(W[K.n[i]]);else ket('Nampannya kosong. Coba hitung tiap angka.')};
+ const sub=i=>{if(!K.n[i])return;tok++;K.n[i]--;upd(i);tone(250)};
+ const of=t=>{const b=t?.closest?.('[data-bin]');return b&&m.contains(b)?+b.dataset.bin:null};
+ m.onpointerdown=e=>{if(g||e.target.closest('.nm,.min,.opsi'))return;const i=of(e.target);if(i===null)return;e.preventDefault();try{m.setPointerCapture(e.pointerId)}catch{}g={id:e.pointerId,i,x:e.clientX,y:e.clientY}};
+ m.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;if(!g.el){if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<10||(g.i<0?left():K.n[g.i])<1)return;if(g.i>=0)K.n[g.i]--;g.el=document.createElement('i');g.el.className=(koin?'kn':'gel')+' ghost';document.body.append(g.el);upd(g.i)}g.el.style.left=e.clientX+'px';g.el.style.top=e.clientY+'px'};
+ const end=(e,batal)=>{if(!g||e.pointerId!==g.id)return;const a=g;g=null;if(a.el){a.el.remove();const t=batal?a.i:of(document.elementFromPoint(e.clientX,e.clientY))??a.i;if(t>=0&&(t!==a.i||batal)&&!batal)add(t);else if(t===a.i&&t>=0){K.n[t]++;upd(t)}else upd(-1)}else if(!batal&&a.i>=0)add(a.i)};
+ m.onpointerup=e=>end(e);m.onpointercancel=e=>end(e,true);
+ m.onclick=e=>{const s=e.target.closest('.slot');if(s&&e.detail===0)add(of(s))};
+ m.querySelectorAll('.min').forEach(b=>b.onclick=()=>sub(+b.dataset.i));
+ m.querySelectorAll('.nm').forEach(b=>b.onclick=()=>{tok++;const i=+b.dataset.i,c=K.n[i],v=nums[i];ket(!v&&!c?'Nol. Kosong.':cap(W[v])+'.');if(!c)return;
+  later(1100,()=>countUp(`.bin[data-bin="${i}"] .slot i:not(.jari)`,()=>{if(!koin)return;
+   /* jari lewat di antara pasangan koin; koin tunggal menghalangi */
+   const sl=bin[i].querySelector('.slot'),so=sl.querySelector('.solo'),la=sl.lastElementChild,y=so?so.offsetTop-15:la.offsetTop+la.offsetHeight+4,j=document.createElement('i');j.className='jari';sl.append(j);
+   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)j.animate([{transform:'translateY(-14px)'},{transform:`translateY(${y}px)`}],{duration:900,fill:'forwards',easing:'ease-in-out'});else j.style.transform=`translateY(${y}px)`;
+   later(950,()=>ket(`${cap(W[c])} koin. ${c%2?'Ganjil, ada yang sendiri.':'Genap, semua berpasangan.'}`));later(3200,()=>j.remove())}))});
+ $('kcl').onclick=()=>{tok++;K.big=false;K.n=null;wadah()};$('bsr').onclick=()=>{tok++;K.big=true;K.n=null;wadah()};$('ulang').onclick=()=>{tok++;K.n=null;wadah()};
+ nums.forEach((_,i)=>upd(i));$('ket').textContent=koin?'Taruh koin di bawah tiap angka.':'Isi tiap kotak sesuai angkanya.'};
+const kerja=()=>{const m=$('meja');m.onpointerdown=m.onpointermove=m.onpointerup=m.onpointercancel=m.onclick=null;K.r==='amp'?ampelas():wadah()};
+for(const r of['amp','gel','koin'])$('r-'+r).onclick=()=>{tok++;K={v:'kerja',r};kerja();speak($('ket').textContent)};
+$('kerak').onclick=rak;$('rkb').onclick=home;$('kjb').onclick=rak;$('kjs').onclick=()=>speak($('ket').textContent);
+
+home();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(console.warn));
+}</script>
+</body></html>
