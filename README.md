@@ -3,7 +3,7 @@
 Isi:
 - Petak **Angka**: enam permainan Singapore Math.
 - Petak **Pikir dan Rasa**: Langkah Tapo (menyusun panah, dasar koding).
-- **Rak Tapo**: angka ampelas, kotak gelendong, kartu dan koin, laci bentuk, tangram, silinder, tablet warna, huruf ampelas, kotak suku kata. Isinya bisa dipilih di halaman "Untuk orang tua".
+- **Rak Tapo**: angka ampelas, kotak gelendong, kartu dan koin, laci bentuk, tangram, silinder, tablet warna, kotak bunyi, huruf ampelas, kotak suku kata. Isinya bisa dipilih di halaman "Untuk orang tua".
 
 Berkas statis, tanpa proses build. Unggah seluruh isi folder ini ke hosting, di root domain, subdomain, atau subfolder.
 
