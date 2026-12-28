@@ -147,15 +147,17 @@ main{min-height:100%;max-width:1060px;margin:auto;padding:max(16px,env(safe-area
 body.tenang{background:light-dark(#f4dfb4,#2c1a2e)}.tenang #land{display:none}
 #rak,#kerja{flex:1;display:flex;flex-direction:column;gap:14px}
 #rak h2{font-size:clamp(30px,5vw,42px);font-weight:800;line-height:1}
-.shelf{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center}
+.shelf{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 0;align-content:center}.shelf button{grid-column:span 2}.shelf button:nth-child(n+4){grid-column:span 3}
 .shelf button{background:none;padding:0;font-weight:700;font-size:21px;line-height:1.15;color:#fff3d6}
 .shelf svg{width:min(100%,250px);margin:auto}.shelf span{display:block;background:#9a5f30;border-bottom:9px solid #6d3f1c;padding:12px 8px 10px}
-@media(max-width:640px){.shelf{grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}.shelf svg{height:138px}.shelf span{border-radius:8px;padding:7px}}
+@media(max-width:640px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;align-content:start}.shelf button,.shelf button:nth-child(n+4){grid-column:auto;font-size:18px;align-self:end}.shelf button:first-child{grid-column:1/-1}.shelf svg{height:clamp(96px,17vh,138px)}.shelf span{border-radius:8px;padding:7px}}
 #ket{flex:1;text-align:center;font-size:clamp(18px,3vw,24px);font-weight:700;line-height:1.2}
 #meja{flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:center}
 .opsi{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .opsi button{min-width:54px;min-height:54px;padding:4px 14px;border-radius:16px;background:var(--paper);color:var(--plum);font-size:25px;font-weight:700;line-height:1}
 .opsi [aria-pressed=true]{background:var(--plum);color:#fff3d6}.opsi .txt{font-size:18px}
+#alas{--sis:186px;width:min(100%,max(230px,calc((100dvh - var(--sis))*var(--r))));aspect-ratio:var(--r);border-radius:20px;touch-action:none;box-shadow:0 8px 0 #00000026}#alas g[data-i]{cursor:grab}#alas g[data-i]:focus-visible{outline:none}#alas g[data-i]:focus-visible path:first-child{stroke:#0b7285;stroke-width:.2}
+.gbr button:not(.txt){min-width:48px;padding:8px}.gbr button svg{width:32px;height:32px;margin:auto}.gbr i{display:none}@media(max-width:640px){#alas.tg{--sis:248px}.gbr i{display:block;flex-basis:100%;margin-top:-8px}}
 #papan{width:min(100%,46vh,420px);min-width:min(100%,250px);background:var(--leaf);border-radius:26px;touch-action:none;box-shadow:0 8px 0 #0f4a2b}
 .bins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:760px;touch-action:pan-y}
 .bin{background:#e8b878;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:5px;color:var(--plum)}
@@ -177,6 +179,8 @@ body.tenang{background:light-dark(#f4dfb4,#2c1a2e)}.tenang #land{display:none}
 <button id="r-amp"><svg viewBox="0 0 240 170" aria-hidden="true"><rect x="72" y="14" width="104" height="156" rx="12" fill="#0f4a2b"/><rect x="66" y="10" width="104" height="156" rx="12" fill="#1c7a48"/><path d="M94 52C106 28 142 30 141 62 140 82 124 86 112 86 134 86 147 96 146 116 144 148 104 150 90 128" stroke="#ecd096" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Angka ampelas</span></button>
 <button id="r-gel"><svg viewBox="0 0 240 170" aria-hidden="true"><path d="M20 60H220V170H20z" fill="#e8b878"/><path d="M28 94H82V162H28zM93 94H147V162H93zM158 94H212V162H158z" fill="#b57a3f"/><g stroke="#fff0cf" stroke-width="9" stroke-linecap="round"><path d="M120 78v78M176 80v76M194 76v80"/></g><path d="M20 60H220V92H20z" fill="#fffaf0"/><g font-size="30" font-weight="800" fill="#3a1136" text-anchor="middle"><text x="55" y="87">0</text><text x="120" y="87">1</text><text x="185" y="87">2</text></g></svg><span>Kotak gelendong</span></button>
 <button id="r-koin"><svg viewBox="0 0 240 170" aria-hidden="true"><g fill="#fffaf0"><rect x="24" y="22" width="54" height="52" rx="9"/><rect x="93" y="22" width="54" height="52" rx="9"/><rect x="162" y="22" width="54" height="52" rx="9"/></g><g font-size="38" font-weight="800" fill="#3a1136" text-anchor="middle"><text x="51" y="62">1</text><text x="120" y="62">2</text><text x="189" y="62">3</text></g><g fill="#d42a3c"><circle cx="51" cy="98" r="12"/><circle cx="106" cy="98" r="12"/><circle cx="134" cy="98" r="12"/><circle cx="175" cy="98" r="12"/><circle cx="203" cy="98" r="12"/><circle cx="189" cy="128" r="12"/></g></svg><span>Kartu dan koin</span></button>
+<button id="r-ben"><svg viewBox="0 0 240 170" aria-hidden="true"><rect x="14" y="34" width="212" height="136" rx="10" fill="#c98d50"/><g fill="#f0c98c"><rect x="24" y="44" width="92" height="116" rx="8"/><rect x="124" y="44" width="92" height="116" rx="8"/></g><path d="M170 70l34 62h-68z" fill="#7a4a22"/><circle cx="70" cy="102" r="33" fill="#2b5fb0"/><circle cx="70" cy="101" r="8" fill="#f3d9a8"/><path d="M178 12l34 62h-68z" fill="#2b5fb0"/><circle cx="178" cy="52" r="8" fill="#f3d9a8"/></svg><span>Laci bentuk</span></button>
+<button id="r-tan"><svg viewBox="0 0 240 170" aria-hidden="true"><g transform="translate(46 22) scale(37)" stroke="#fffaf0" stroke-width=".05" stroke-linejoin="round"><path d="M0 2L2 0L4 2Z" fill="#d42a3c"/><path d="M0 2H4L2 4Z" fill="#e8791c"/><path d="M0 2L2 4H0Z" fill="#1c7a48"/><path d="M4 2V4L3 3Z" fill="#d99a00"/><path d="M2 4L3 3L4 4Z" fill="#c93a82"/></g></svg><span>Tangram</span></button>
 </div></section>
 <section id="kerja" hidden><div class="bar"><button class="rnd" id="kjb" aria-label="Kembali ke rak"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 15H6M14 6l-9 9 9 9"/></svg></button><p id="ket" aria-live="polite"></p><button class="rnd" id="kjs" aria-label="Dengar lagi"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 11h5l7-6v20l-7-6H4z" fill="currentColor" stroke-linejoin="round"/><path d="M20 11q3 4 0 8M24 7q6 8 0 16"/></svg></button></div>
 <div id="meja"></div></section>
@@ -194,7 +198,7 @@ dialog .sm{width:auto;font-weight:700}.foot{display:flex;flex-wrap:wrap;gap:10px
 <p style="margin-top:8px">Singapore Math mengenalkan angka bertahap: benda yang disentuh, lalu gambar, baru simbol. Permainan di petak Angka mengikuti urutan itu. Petak Pikir dan Rasa melatih logika dan urutan. Tidak ada batas waktu dan jawaban keliru tidak dihukum.</p>
 <h3>Tingkat tiap permainan</h3><p style="margin-bottom:8px">Satu ronde berisi 5 soal. Tingkat naik sendiri bila 4 soal atau lebih benar di percobaan pertama, dan turun bila paling banyak 1.</p>
 <div id="lv"></div>
-<h3>Rak Tapo</h3><p>Terinspirasi material Montessori: tanpa skor, tanpa pujian, dan tanpa batas ulangan. Tunjukkan sekali dengan pelan, lalu biarkan anak bekerja. Kalau ada yang keliru, tunggu dulu: jumlah gelendong dan koin selalu pas, jadi sisa atau kekurangan akan terlihat sendiri. Menyentuh angka akan menghitung isinya. Material kayu dan ampelas yang asli tetap lebih baik bila tersedia.</p>
+<h3>Rak Tapo</h3><p>Terinspirasi material Montessori: tanpa skor, tanpa pujian, dan tanpa batas ulangan. Tunjukkan sekali dengan pelan, lalu biarkan anak bekerja. Kalau ada yang keliru, tunggu dulu: jumlah gelendong dan koin selalu pas, jadi sisa atau kekurangan akan terlihat sendiri. Menyentuh angka akan menghitung isinya. Di Laci bentuk, tiap bentuk hanya masuk ke lubang yang pas. Tangram bukan material Montessori asli, tapi cara kerjanya sama: anak melihat sendiri bagian yang belum tertutup. Mulai dari “Bergaris”, lalu coba “Bayangan” saat anak sudah bisa memutar keping. Material kayu dan ampelas yang asli tetap lebih baik bila tersedia.</p>
 <h3>Cara menemani</h3><p>Main satu atau dua ronde saja, lalu ulangi idenya dengan benda nyata seperti sendok atau buah. Tanyakan “Kok tahu?” supaya anak bercerita. Untuk usia 2–4 tahun, WHO menyarankan waktu layar paling lama 1 jam sehari, lebih sedikit lebih baik.</p>
 <p id="vo" style="margin-top:10px"></p>
 <div class="foot"><button class="sm" id="tutup">Tutup</button><button class="sm" id="snd"></button><button class="sm" id="reset">Hapus kemajuan</button></div></dialog>
@@ -361,8 +365,55 @@ const wadah=()=>{const koin=K.r==='koin',nums=Array.from({length:K.big?10:5},(_,
    later(950,()=>ket(`${cap(W[c])} koin. ${c%2?'Ganjil, ada yang sendiri.':'Genap, semua berpasangan.'}`));later(3200,()=>j.remove())}))});
  $('kcl').onclick=()=>{tok++;K.big=false;K.n=null;wadah()};$('bsr').onclick=()=>{tok++;K.big=true;K.n=null;wadah()};$('ulang').onclick=()=>{tok++;K.n=null;wadah()};
  nums.forEach((_,i)=>upd(i));$('ket').textContent=koin?'Taruh koin di bawah tiap angka.':'Isi tiap kotak sesuai angkanya.'};
-const kerja=()=>{const m=$('meja');m.onpointerdown=m.onpointermove=m.onpointerup=m.onpointercancel=m.onclick=null;K.r==='amp'?ampelas():wadah()};
-for(const r of['amp','gel','koin'])$('r-'+r).onclick=()=>{tok++;K={v:'kerja',r};kerja();speak($('ket').textContent)};
+/* Laci bentuk dan tangram: keping digeser ke alas. Yang tidak pas dibiarkan terlihat, tanpa komentar */
+const segi=(n,rx,a=0,ry=rx)=>Array.from({length:n},(_,i)=>[rx*Math.cos(a+i*2*Math.PI/n),ry*Math.sin(a+i*2*Math.PI/n)]);
+const BENTUK=[[['Lingkaran',segi(60,1.45)],['Persegi',segi(4,1.8,Math.PI/4)],['Segitiga',[[0,-1.4],[1.6,1.35],[-1.6,1.35]]],['Persegi panjang',[[-1.65,-.85],[1.65,-.85],[1.65,.85],[-1.65,.85]]],['Oval',segi(60,1.65,0,1.05)],['Belah ketupat',[[0,-1.65],[1.05,0],[0,1.65],[-1.05,0]]]],
+ [['Segilima',segi(5,1.6,-Math.PI/2)],['Segienam',segi(6,1.6)],['Segidelapan',segi(8,1.55,Math.PI/8)],['Trapesium',[[-.85,-1],[.85,-1],[1.65,1],[-1.65,1]]],['Jajar genjang',[[-.8,-1],[1.7,-1],[.8,1],[-1.7,1]]],['Layang-layang',[[0,-1.65],[1.15,-.55],[0,1.65],[-1.15,-.55]]]]];
+/* kode keping: B/M/S segitiga besar/sedang/kecil, Q persegi, G jajar genjang; lalu titik sudutnya */
+const sudut=t=>t.split(' ').map(v=>v.split(',').map(Number)),geser=(p,x,y)=>p.map(v=>[v[0]+x,v[1]+y]),pusat=p=>[0,1].map(i=>p.reduce((a,v)=>a+v[i],0)/p.length),tengah=p=>{const[x,y]=pusat(p);return geser(p,-x,-y)};
+const putar=(p,k)=>{const c=Math.cos(k*Math.PI/4),s=Math.sin(k*Math.PI/4);return p.map(([x,y])=>[x*c-y*s,x*s+y*c])},jarak=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const kotak=p=>{const x=p.map(v=>v[0]),y=p.map(v=>v[1]),l=Math.min(...x),t=Math.min(...y);return{l,t,w:Math.max(...x)-l,h:Math.max(...y)-t}},garis=p=>'M'+p.map(v=>v.map(n=>+n.toFixed(3))).join('L')+'Z';
+const dalam=(p,x,y)=>{let r=false;p.forEach(([a,b],i)=>{const[c,d]=p.at(i-1);if(b>y!==d>y&&x<(c-a)*(y-b)/(d-b)+a)r=!r});return r};
+const TAN={B:['Segitiga besar','0,0 4,0 2,2','#d42a3c','#e8791c'],M:['Segitiga sedang','2,0 2,2 0,2','#1c7a48'],S:['Segitiga kecil','0,1 1,0 2,1','#d99a00','#c93a82'],Q:['Persegi','0,0 1.4142,0 1.4142,1.4142 0,1.4142','#6b2a78'],G:['Jajar genjang','0,1 1,0 3,0 2,1','#0b7285']};
+const SUSUN=[['Pohon','B2,0 4,2 0,2','B2,2 4,4 0,4','Q1.2929,4 2.7071,4 2.7071,5.4142 1.2929,5.4142'],
+ ['Ikan','B0,2 2,0 4,2','B0,2 4,2 2,4','M4,2 5.4142,.5858 5.4142,3.4142'],
+ ['Perahu','S0,4 2,4 1,5','G2,4 4,4 3,5 1,5','M2,2 4,4 2,4','S2,2.5858 2,4 .5858,4'],
+ ['Rumah','B0,2 2,0 4,2','B0,2 4,2 2,4','M0,2 2,4 0,4','S4,2 4,4 3,3','S2,4 3,3 4,4'],
+ ['Kucing','S0,0 1,1 0,2','S2,0 2,2 1,1','Q1,1 2,2 1,3 0,2','M1,3 3,3 3,5','B1,3 3,5 1,7','B1,7 3,5 5,7','G4,4 5,5 5,7 4,6'],
+ ['Persegi','B0,0 4,0 2,2','B0,0 2,2 0,4','S4,0 4,2 3,1','Q3,1 4,2 3,3 2,2','S2,2 3,3 1,3','G0,4 1,3 3,3 2,4','M4,2 4,4 2,4']].map(([n,...a])=>({n,a:a.map(t=>({j:t[0],p:sudut(t.slice(1))}))}));
+const keping=()=>{const tg=K.r==='tan',su=SUSUN[K.s??=0],baru=!K.kp,lb=K.lb=innerWidth>innerHeight,sc=n=>+n.toFixed(3);show('kerja');
+ const lub=tg?su.a.map(a=>a.p):BENTUK[K.big?1:0].map((b,i)=>geser(b[1],i%3*4+2,(i>2)*4+2));
+ if(baru){const w={};K.kp=tg?su.a.map(({j,p})=>{const d=tengah(sudut(TAN[j][1])),t=tengah(p),k=K.b?0:[0,1,2,3,4,5,6,7].find(k=>putar(d,k).every(v=>t.some(u=>jarak(u,v)<.01)));return{n:TAN[j][0],p:d,k,w:TAN[j][2+(w[j]=(w[j]??-1)+1)]}}):mix(BENTUK[K.big?1:0].map(([n,p],i)=>({n,p,k:0,w:'#2b5fb0',i})));
+  if(tg)K.kp.sort((a,b)=>{const x=kotak(putar(a.p,a.k)),y=kotak(putar(b.p,b.k));return y.h-x.h||y.w-x.w});K.kp.forEach(p=>p.k0=p.k)}
+ /* tata letak: alas kerja, lalu nampan di bawah (tegak) atau di samping (mendatar) */
+ const ps=K.kp,bb=tg?kotak(lub.flat()):{l:0,t:0,w:12,h:8},pad=tg?.8:.3,nw=tg?9.2:12.6,aw=lb?bb.w+2*pad:Math.max(nw,bb.w+2*pad),ah=bb.h+2*pad,rows=[];
+ for(const p of ps){const b=kotak(putar(p.p,p.k0));let r=rows.at(-1);if(!r||r.w+b.w+.5>nw-.6)rows.push(r={w:-.5,h:0,i:[]});r.i.push([p,b,r.w+.5]);r.w+=b.w+.5;r.h=Math.max(r.h,b.h)}
+ const nh=rows.reduce((a,r)=>a+r.h+.45,.45),H=lb?Math.max(ah,nh):ah+nh,WW=lb?aw+nw:aw,ox=(aw-bb.w)/2-bb.l,oy=(lb?(H-bb.h)/2:pad)-bb.t;let y=lb?(H-nh)/2+.45:ah+.45;
+ for(const r of rows){for(const[p,b,x]of r.i)p.h=[(lb?aw:0)+(nw-r.w)/2+x-b.l,y+(r.h-b.h)/2-b.t];y+=r.h+.45}
+ $('meja').innerHTML=`<svg id="alas" class="${tg?'tg':''}" viewBox="0 0 ${sc(WW)} ${sc(H)}" style="--r:${sc(WW/H)}"><rect width="${sc(WW)}" height="${sc(H)}" fill="#9a5f30"/><rect width="${sc(aw)}" height="${sc(lb?H:ah)}" fill="${tg?'#fffaf0':'#c98d50'}"/><g transform="translate(${sc(ox)} ${sc(oy)})">${tg?'':rep(6,i=>`<rect x="${i%3*4+.12}" y="${(i>2)*4+.12}" width="3.760" height="3.760" rx=".4" fill="#f0c98c"/>`)}${lub.map(p=>`<path d="${garis(p)}" ${tg?`fill="#cbb08a" stroke="${K.b?'#cbb08a':'#fffaf0'}" stroke-width="${K.b?.02:.09}"`:'fill="#7a4a22" stroke="#5c3515" stroke-width=".1"'} stroke-linejoin="round"/>`).join('')}</g>${ps.map((p,i)=>`<g data-i="${i}" tabindex="0" role="button" aria-label="${p.n}"><path d="${garis(p.p)}" fill="${p.w}" stroke="${tg?'#fffaf0':'#1d4585'}" stroke-width="${tg?.05:.09}" stroke-linejoin="round"/>${tg?'':'<circle r=".34" fill="#1d4585"/><circle r=".27" cy="-.05" fill="#f3d9a8"/>'}<path d="${garis(p.p)}" fill="#0000" stroke="#0000" stroke-width=".4" pointer-events="all"/></g>`).join('')}</svg>
+ <div class="opsi ${tg?'gbr':''}">${tg?SUSUN.map((s,i)=>{const b=kotak(s.a.flatMap(a=>a.p)),m=Math.max(b.w,b.h);return`<button data-s="${i}" aria-pressed="${i===K.s}" aria-label="${s.n}"><svg viewBox="${sc(b.l-(m-b.w)/2)} ${sc(b.t-(m-b.h)/2)} ${sc(m)} ${sc(m)}" fill="currentColor" stroke="currentColor" stroke-width=".03">${s.a.map(a=>`<path d="${garis(a.p)}"/>`).join('')}</svg></button>`}).join('')+'<i></i>':''}<button class="txt" id="kcl" aria-pressed="${!(tg?K.b:K.big)}">${tg?'Bergaris':'Dasar'}</button><button class="txt" id="bsr" aria-pressed="${!!(tg?K.b:K.big)}">${tg?'Bayangan':'Lain'}</button><button class="txt" id="ulang">Ulangi</button></div>`;
+ const sv=$('alas'),el=[...sv.querySelectorAll('[data-i]')],di=p=>p.on?[p.x+ox,p.y+oy]:p.h,ujud=p=>geser(putar(p.p,p.k),p.x,p.y);let g=null;
+ const gb=p=>{const[x,y]=di(p);el[ps.indexOf(p)].setAttribute('transform',`translate(${sc(x)} ${sc(y)}) rotate(${p.k*45})`)};
+ const titik=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse());return[q.x,q.y]};
+ /* tangram: sudut keping menempel ke sudut terdekat; semua susunan yang menutup bayangan diterima */
+ const lekat=p=>{const v=ujud(p),t=[...lub,...ps.filter(o=>o!==p&&o.on).map(ujud)].flat();let m=null;for(const a of v)for(const b of t){const d=jarak(a,b);if(d>.6)continue;const x=b[0]-a[0],y=b[1]-a[1],n=v.filter(c=>t.some(u=>jarak(u,[c[0]+x,c[1]+y])<.03)).length;if(!m||n>m.n||n===m.n&&d<m.d)m={n,d,x,y}}if(m){p.x+=m.x;p.y+=m.y;tone(300)}};
+ const penuh=()=>{if(!ps.every(p=>p.on))return false;const u=ps.map(ujud);for(let x=bb.l+.11;x<bb.l+bb.w;x+=.23)for(let y=bb.t+.13;y<bb.t+bb.h;y+=.23)if(lub.some(l=>dalam(l,x,y))&&!u.some(l=>dalam(l,x,y)))return false;return true};
+ const taruh=p=>{tok++;if(tg){if(p.on)lekat(p);gb(p);if(penuh())ket(su.n+'.');return}
+  const c=[p.i%3*4+2,(p.i>2)*4+2];p.pas=!!p.on&&jarak(c,[p.x,p.y])<1.3;if(p.pas){[p.x,p.y]=c;tone(300)}gb(p);if(p.pas)ps.every(o=>o.pas)?ket('Semua masuk. Sentuh untuk dengar namanya.'):speak(p.n)};
+ const ketuk=p=>{if(!tg||!K.b)return speak(p.n);p.k=(p.k+1)%8;tone(330);taruh(p)};
+ const ke=(p,x,y)=>{p.on=x>0&&y>0&&x<aw&&y<(lb?H:ah);if(p.on){p.x=x-ox;p.y=y-oy}};
+ sv.onpointerdown=e=>{const n=e.target.closest('[data-i]');if(g||!n)return;e.preventDefault();try{sv.setPointerCapture(e.pointerId)}catch{}const p=ps[+n.dataset.i],a=di(p);g={id:e.pointerId,p,n,a,q:titik(e),x:e.clientX,y:e.clientY,s:{on:p.on,x:p.x,y:p.y}}};
+ sv.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;if(!g.m){if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<8)return;g.m=true;sv.append(g.n)}const q=titik(e);g.z=[g.a[0]+q[0]-g.q[0],g.a[1]+q[1]-g.q[1]];g.n.setAttribute('transform',`translate(${sc(g.z[0])} ${sc(g.z[1])}) rotate(${g.p.k*45})`)};
+ sv.onpointerup=e=>{if(!g||e.pointerId!==g.id)return;const a=g;g=null;if(!a.m)return ketuk(a.p);ke(a.p,...a.z);taruh(a.p)};
+ sv.onpointercancel=e=>{if(!g||e.pointerId!==g.id)return;const a=g;g=null;Object.assign(a.p,a.s);gb(a.p)};
+ /* papan ketik: panah menggeser, Enter menaruh, spasi seperti sentuhan */
+ sv.onkeydown=e=>{const n=e.target.closest('[data-i]'),d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!n||!d&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();const p=ps[+n.dataset.i];if(d){const a=di(p),x=a[0]+d[0]/2,y=a[1]+d[1]/2;ke(p,x,y);p.pas=false;if(!p.on)p.h=[Math.min(WW,Math.max(0,x)),Math.min(H,Math.max(0,y))];gb(p)}else e.key===' '?ketuk(p):taruh(p)};
+ const ulang=o=>{tok++;Object.assign(K,o,{kp:null});keping()};
+ $('meja').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ulang({s:+b.dataset.s});speak(SUSUN[K.s].n)});$('kcl').onclick=()=>ulang({b:false,big:false});$('bsr').onclick=()=>ulang({b:true,big:true});$('ulang').onclick=()=>ulang();
+ ps.forEach(gb);if(baru)$('ket').textContent=!tg?'Geser tiap bentuk ke lubangnya.':K.b?'Tutup bayangannya. Sentuh untuk memutar.':'Tutup gambarnya dengan keping.'};
+addEventListener('resize',()=>{if(K?.kp&&K.lb!==innerWidth>innerHeight)keping()});
+const kerja=()=>{const m=$('meja');m.onpointerdown=m.onpointermove=m.onpointerup=m.onpointercancel=m.onclick=null;K.r==='amp'?ampelas():K.r==='ben'||K.r==='tan'?keping():wadah()};
+for(const r of['amp','gel','koin','ben','tan'])$('r-'+r).onclick=()=>{tok++;K={v:'kerja',r};kerja();speak($('ket').textContent)};
 $('kerak').onclick=rak;$('rkb').onclick=home;$('kjb').onclick=rak;$('kjs').onclick=()=>speak($('ket').textContent);
 
 home();
