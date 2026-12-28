@@ -20,6 +20,8 @@ Contoh nginx:
     }
 
 ## Coba di laptop
+    git clone https://github.com/humamalamin/kebun-angka-tapo-pwa.git
+    cd kebun-angka-tapo-pwa
     python3 -m http.server 8080
 Lalu buka http://localhost:8080
 
@@ -34,4 +36,8 @@ Buka sekali saat online sebelum dipakai offline.
 - Bila mengganti ikon atau font, naikkan `VERSI` di `sw.js`.
 
 Kemajuan bermain disimpan di localStorage perangkat (kunci `tapo1`). Tidak ada data yang dikirim ke server.
-Font Baloo 2 berlisensi SIL OFL, lihat `fonts/LICENSE.txt`.
+
+## Lisensi
+Kode berlisensi MIT, lihat `LICENSE`. Bebas dipakai, diubah, dan disebarkan, asalkan pemberitahuan hak cipta dan lisensinya tetap disertakan.
+
+Pengecualian: font Baloo 2 berlisensi SIL OFL 1.1, lihat `fonts/LICENSE.txt`.
