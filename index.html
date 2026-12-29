@@ -167,6 +167,26 @@ main{min-height:100%;max-width:1060px;margin:auto;padding:max(16px,env(safe-area
 .ujung .obj::after{content:"";position:absolute;right:-2px;top:-4px;height:calc(100% + 12px);border-right:4px dashed var(--red)}.bd.ujung .obj::after{height:calc(100% + var(--u) + 12px)}
 .blk{display:flex;height:var(--u);margin-top:4px;grid-column:1}.blk b{width:var(--u);height:var(--u);flex:none;border:3px solid var(--plum);border-radius:7px;background:#ffb52e;animation:pop .25s}.blk b:nth-child(even){background:#ffd98a}
 .bantu .lebih{background:#ee7fb0!important}
+/* Bagi rata */
+.sdi{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px;max-width:440px;min-height:86px}.sdi .ic{width:40px}
+.prs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,170px));gap:14px;justify-content:center;width:100%}
+.prg{position:relative}.prg>button:first-child{width:100%;aspect-ratio:1;border-radius:50%;background:#fff;border:6px solid #2b8fc0;box-shadow:inset 0 0 0 7px #cfeaf2;padding:14%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px}.prg .ic{width:var(--w);animation:pop .3s}
+.prg em{position:absolute;left:0;top:0;min-width:40px;height:40px;border-radius:20px;background:var(--plum);color:#fff;font:800 24px/43px "Baloo 2",sans-serif;text-align:center}
+.prg .bls{position:absolute;right:-4px;bottom:-4px;width:46px;height:46px;border-radius:50%;background:var(--plum);color:#fff;font-size:32px;font-weight:800;line-height:1;padding:0}
+/* Penuhkan sepuluh dan Belasan */
+.frame .baru{background:#ffe08a}.frame div>button{width:100%;height:100%;padding:0;background:none;border-radius:8px;font-size:30px;font-weight:800;color:var(--red);line-height:1}
+.pdu{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+.ttp{width:calc(5*clamp(48px,14vw,76px) + 8px);height:calc(2*clamp(48px,14vw,76px) + 8px);border-radius:14px;border:4px solid var(--plum);background:linear-gradient(#0000 44%,#8a5227 44% 47%,#0000 47%),#b8712c;color:#fff;font-size:64px;font-weight:800;line-height:1;display:grid;place-items:center;padding-top:.12em}
+@media(max-width:640px){.prs.empat{grid-template-columns:repeat(2,minmax(0,108px));gap:12px 22px}.sdi{min-height:74px}.sdi .ic{width:34px}
+/* kurang, tambah, dan sudah pas muat satu baris */
+#act:has(#min){flex-wrap:nowrap;gap:10px}#act:has(#min) .num{width:76px;height:76px;border-radius:24px;flex:none}#act:has(#min) .num .ic{width:54px}#act:has(#min) .go{padding:8px 20px;font-size:23px}
+.pdu .frame{grid-template-columns:repeat(5,clamp(42px,12.500vw,76px))}.pdu .ttp{width:calc(5*clamp(42px,12.500vw,76px) + 8px);height:calc(2*clamp(42px,12.500vw,76px) + 8px)}}
+/* Kelompokkan */
+.antre{display:flex;align-items:center;justify-content:center;gap:8px;min-height:120px}.antre .ic{width:34px;opacity:.5}.antre .ic:first-child{width:112px;opacity:1;animation:pop .3s}
+.kel{display:grid;grid-template-columns:repeat(var(--n),minmax(0,190px));gap:14px;justify-content:center;width:100%}
+.kel button{background:none;padding:0;border-radius:20px;display:flex;flex-direction:column;justify-content:flex-end}.kel button.off{animation:no .25s 2}
+.kel span{display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:2px;min-height:76px}.kel span .ic{width:36px;animation:pop .3s}
+#menu:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 .eq{font-size:clamp(34px,7vw,52px);font-weight:800;line-height:1}
 #end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
 #end>svg{width:min(52vw,230px)}#end h2{font-size:42px;font-weight:800;line-height:1}
@@ -249,7 +269,7 @@ dialog select,dialog .sm{min-height:46px;border-radius:14px;border:2px solid var
 dialog .sm{width:auto;font-weight:700}.foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.foot #tutup{background:var(--plum);color:#fff}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Untuk orang tua</h2>
-<p style="margin-top:8px">Singapore Math mengenalkan angka bertahap: benda yang disentuh, lalu gambar, baru simbol. Permainan di petak Angka mengikuti urutan itu. Petak Pikir dan Rasa melatih logika dan urutan. Tidak ada batas waktu dan jawaban keliru tidak dihukum.</p>
+<p style="margin-top:8px">Singapore Math mengenalkan angka bertahap: benda yang disentuh, lalu gambar, baru simbol. Permainan di petak Angka mengikuti urutan itu. Petak Pikir dan Rasa melatih logika, urutan, dan memilah benda. Tidak ada batas waktu dan jawaban keliru tidak dihukum.</p>
 <h3>Tingkat tiap permainan</h3><p style="margin-bottom:8px">Satu ronde berisi 5 soal. Tingkat naik sendiri bila 4 soal atau lebih benar di percobaan pertama, dan turun bila paling banyak 1.</p>
 <div id="lv"></div>
 <h3>Rak Tapo</h3><p>Terinspirasi material Montessori: tanpa skor, tanpa pujian, dan tanpa batas ulangan. Tunjukkan sekali dengan pelan, lalu biarkan anak bekerja. Kalau ada yang keliru, tunggu dulu: jumlah gelendong, koin, dan suku kata selalu pas, jadi sisa atau kekurangan akan terlihat sendiri. Menyentuh angka akan menghitung isinya. Di Laci bentuk, tiap bentuk hanya masuk ke lubang yang pas. Tangram bukan material Montessori asli, tapi cara kerjanya sama: anak melihat sendiri bagian yang belum tertutup. Mulai dari “Bergaris”, lalu coba “Bayangan” saat anak sudah bisa memutar keping. Silinder kecil bisa masuk ke lubang besar; biarkan, nanti ada sisa yang tidak muat dan anak akan mencari sebabnya. Tablet warna tidak memberi tahu benar atau salah, jadi ajak anak melihat lagi. Kotak bunyi melatih telinga: naikkan volume dan pilih tempat yang tenang. Tombol “Buka” aktif setelah semua kotak berpasangan, supaya anak memeriksa sendiri. Di Kotak suku kata, aplikasi membacakan susunan anak apa adanya, jadi “mabu” akan terdengar “mabu”. Untuk Huruf ampelas, suara perangkat mengeja konsonan sebagai “em” atau “be”, maka aplikasi hanya menyebut contoh katanya. Ucapkan sendiri bunyinya untuk anak: “mmm”, bukan “em”. Material kayu dan ampelas yang asli tetap lebih baik bila tersedia. Kegiatan seperti menuang air, mengancingkan baju, dan meraba kain paling baik dilakukan dengan benda asli.</p>
@@ -259,7 +279,7 @@ dialog .sm{width:auto;font-weight:700}.foot{display:flex;flex-wrap:wrap;gap:10px
 <div class="foot"><button class="sm" id="tutup">Tutup</button><button class="sm" id="snd"></button><button class="sm" id="reset">Hapus kemajuan</button></div></dialog>
 
 <script>{
-const $=i=>document.getElementById(i),W=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh'];
+const $=i=>document.getElementById(i),W=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas',...['dua','tiga','empat','lima','enam','tujuh','delapan','sembilan'].map(x=>x+' belas')];
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],cap=s=>s[0].toUpperCase()+s.slice(1);
 const mix=a=>{a=[...a];for(let i=a.length;i-->1;){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 100 100" aria-hidden="true"><use href="#${n}"/></svg>`,rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -279,15 +299,15 @@ const speak=t=>{if(!S.snd||!syn)return;try{syn.cancel();const v=voice();if(!v&&s
 const tone=(...fs)=>{if(!S.snd)return;try{AC??=new (window.AudioContext||window.webkitAudioContext)();AC.resume();fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.32)})}catch{}};
 const say=(t,s)=>{$('say').textContent=t;speak(s||t)};
 const later=(ms,f)=>{const k=tok;setTimeout(()=>k===tok&&f(),ms)};
-/* menghitung bersama: sorot satu per satu */
-const countUp=(sel,then)=>{const e=[...document.querySelectorAll(sel)];e.forEach((x,i)=>later(700*i,()=>{x.classList.remove('bump');void x.getBoundingClientRect();x.classList.add('bump');speak(W[i+1]);tone(330+i*35)}));later(700*e.length+300,then||(()=>{}))};
+/* menghitung bersama: sorot satu per satu; s = lanjut dari bilangan ini */
+const countUp=(sel,then,s=0)=>{const e=[...document.querySelectorAll(sel)];e.forEach((x,i)=>later(700*i,()=>{x.classList.remove('bump');void x.getBoundingClientRect();x.classList.add('bump');speak(W[s+i+1]);tone(330+i*35)}));later(700*e.length+300,then||(()=>{}))};
 const frame=(n,f,m)=>`<div class="frame">${rep(m>5?10:5,i=>`<div>${i<n?ic(f,'cnt'):''}</div>`)}</div>`;
 const near=(n,m)=>{const a=[];for(let i=1;i<=Math.max(3,m);i++)if(i!==n)a.push(i);a.sort((x,y)=>Math.abs(x-n)-Math.abs(y-n)||Math.random()-.5);return mix([n,...a.slice(0,2)])};
 
 const win=t=>{if(C.done)return;C.done=true;if(!C.miss)C.ok++;tone(523,659,784);say(t);dots();$('act').innerHTML=`<button class="go" id="next" aria-label="Lanjut">Lanjut ${arrow}</button>`;$('next').onclick=next};
 const miss=()=>{C.miss++;tone(260,220)};
 const choose=(q,sel,ok,opt)=>{$('act').innerHTML=near(q.n,q.m).map(n=>`<button class="num" data-n="${n}">${n}</button>`).join('');
- $('act').querySelectorAll('.num').forEach(b=>b.onclick=()=>{tok++;if(+b.dataset.n===q.n)return ok();b.classList.add('off');b.disabled=true;miss();opt?.();say('Yuk, hitung bersama.');later(1300,()=>countUp(sel,()=>say('Jadi, ada berapa?')))})};
+ $('act').querySelectorAll('.num').forEach(b=>b.onclick=()=>{tok++;if(+b.dataset.n===q.n)return ok();b.classList.add('off');b.disabled=true;miss();opt?.();say(q.s?`Yuk, hitung lanjut dari ${W[q.s]}.`:'Yuk, hitung bersama.');later(q.s?2000:1300,()=>countUp(sel,()=>say('Jadi, ada berapa?'),q.s))})};
 
 /* tombol kurang, tambah, dan sudah pas */
 const atur=(isi,nama,tambah,kurang,cek)=>{$('act').innerHTML=`<button class="num" id="min" aria-label="Kurangi satu">−</button><button class="num" id="plus" aria-label="Tambah satu ${nama}">${isi}</button><button class="go" id="cek">Sudah pas</button>`;for(const[k,f]of[['plus',tambah],['min',kurang],['cek',cek]])$(k).onclick=()=>{tok++;f()}};
@@ -297,6 +317,10 @@ ulat:w=>`<g stroke="#3a1136" stroke-width="3" stroke-linecap="round">${rep(Math.
 wortel:w=>`<path d="M26 20Q10 2 2 6 6 14 22 20 4 14 0 20 4 27 22 21 6 26 3 34 12 37 26 22z" fill="#2f9150"/><path d="M22 20Q22 5 36 5 ${w*.7} 8 ${w} 20 ${w*.7} 32 36 35 22 35 22 20z" fill="#f08a24"/><path d="M38 7q4 5 2 10M${w*.5} 32q-4-5-2-9M${w*.62} 11q3 3 2 7" stroke="#c2500a" stroke-width="3" stroke-linecap="round" fill="none"/>`,
 timun:w=>`<rect y="16" width="14" height="8" rx="3" fill="#6b4326"/><rect x="8" y="6" width="${w-8}" height="28" rx="14" fill="#2f8f4a"/><path d="M22 14H${w-16}" stroke="#8fd07a" stroke-width="5" stroke-linecap="round"/>${rep(Math.floor((w-36)/19),i=>`<circle cx="${25+i*19}" cy="${i%2?27:23}" r="2" fill="#c5eba0"/>`)}`};
 const benda=(f,n)=>BENDA[f](n*40);
+
+/* bangun untuk Kelompokkan */
+const WARNA={merah:'#d42a3c',biru:'#2b5fb0',kuning:'#ffc52e'},BANGUN={lingkaran:'<circle cx="50" cy="50" r="42"/>',persegi:'<rect x="12" y="12" width="76" height="76" rx="5"/>',segitiga:'<path d="M50 9 93 87H7z"/>'};
+const bangun=(b,w,s=1)=>`<svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50) scale(${s}) translate(-50 -50)" fill="${w}" stroke="#3a1136" stroke-width="${5/s}" stroke-linejoin="round">${BANGUN[b]}</g></svg>`;
 
 const G={
 hitung:{t:'Hitung buah',c:'#d42a3c',p:`1 2 3<i></i>${ic('mangga')+ic('mangga')+ic('mangga')}`,why:'Satu sentuhan untuk satu benda (korespondensi satu-satu).',tip:'Di rumah: minta anak mengambil 3 sendok sambil menghitung satu per satu.',
@@ -383,6 +407,33 @@ ukur:{t:'Ukur panjang',lv:['Lebih panjang','Pakai balok','Cari selisih'],c:'#566
     if(b!==n){miss();r.classList.add('ujung');return say(b<n?'Baloknya belum sampai ujung. Tambah lagi.':'Baloknya lewat ujung. Kurangi ya.')}
     r.classList.remove('ujung');tone(523,659);if(q.l>2)r.insertAdjacentHTML('beforeend',`<em class="in">${n}</em>`);i+1<z.length?mulai(i+1):tanya()});
    kill();say(i?`Sekarang ukur ${f}.`:`Jajarkan balok sampai ujung ${f}.`)};mulai(0)}},
+bagi:{t:'Bagi rata',lv:['2 piring','2–3 piring','3–4 piring'],c:'#7a4fc0',p:`${rep(4,()=>ic('mangga').replace('<svg','<svg style="width:20%"'))}<i></i>${rep(2,()=>'<svg class="ic" style="width:40%;max-width:64px" viewBox="0 0 64 34"><ellipse cx="32" cy="17" rx="30" ry="15" fill="#fff" stroke="#2b8fc0" stroke-width="4"/><ellipse cx="32" cy="17" rx="18" ry="8" fill="#cfeaf2"/></svg>')}`,why:'Membagi sama banyak, awal dari perkalian dan pembagian.',tip:'Di rumah: minta anak membagi biskuit untuk seluruh keluarga. “Semua dapat sama banyak?”',
+ make:l=>{const p=l>2?R(3,4):l>1?R(2,3):2,e=l>1?R(2,l>2&&p<4?4:3):R(1,3);return{p,e,n:p*e,f:pick(FR),l}},
+ draw(q){const st=$('stage'),isi=Array(q.p).fill(0);let sisa=q.n,beres=false;
+  st.innerHTML=`<div class="sdi"></div><div class="prs${q.p>3?' empat':''}" style="--n:${q.p}">${rep(q.p,i=>`<div class="prg"><button></button><button class="bls" aria-label="Ambil satu dari piring ${i+1}">−</button></div>`)}</div>`;$('act').innerHTML='<button class="go" id="cek">Sudah pas</button>';
+  const pr=[...st.querySelectorAll('.prg')],kill=()=>{st.querySelector('.sdi').innerHTML=rep(sisa,()=>ic(q.f));pr.forEach((x,i)=>{const n=isi[i],b=x.firstChild;b.style.setProperty('--w',n<2?'56%':n<5?'42%':n<10?'29%':'21%');b.setAttribute('aria-label',`Piring ${i+1}, isi ${n}`);while(b.children.length<n)b.insertAdjacentHTML('beforeend',ic(q.f,'cnt'));while(b.children.length>n)b.lastChild.remove();x.children[1].hidden=beres||!n;x.querySelector('em')?.remove()});$('cek')&&($('cek').disabled=sisa>0)};
+  pr.forEach((x,i)=>{x.firstChild.onclick=()=>{if(beres||!sisa)return;tok++;sisa--;isi[i]++;kill();tone(330+isi[i]*35);speak(W[isi[i]])};x.children[1].onclick=()=>{if(beres)return;tok++;sisa++;isi[i]--;kill();tone(300)}});
+  $('cek').onclick=()=>{tok++;if(isi.some(n=>n!==q.e)){miss();kill();pr.forEach((x,i)=>x.insertAdjacentHTML('beforeend',`<em class="in">${isi[i]}</em>`));return say('Belum sama banyak. Pindahkan dari piring yang isinya paling banyak.')}
+   beres=true;kill();const ya=()=>{st.querySelector('.sdi').outerHTML=`<div class="eq in">${isi.join(' + ')} = ${q.n}</div>`;win(`Adil! Tiap piring dapat ${W[q.e]}.`)};if(q.l<2)return ya();
+   tone(523,659);say('Sama banyak! Tiap piring dapat berapa?');choose({n:q.e,m:5},'.prg:first-child .cnt',ya)};
+  kill();say(`Bagi ${W[q.n]} ${q.f} ke ${W[q.p]} piring sama banyak. Sentuh piringnya.`)}},
+sepuluh:{t:'Penuhkan sepuluh',lv:['Kotak lima','Kotak sepuluh','Kotak tertutup'],c:'#b5312a',p:`<svg viewBox="0 0 150 62" style="width:92%"><g stroke="#3a1136" stroke-width="3">${rep(10,i=>`<rect x="${3+i%5*29}" y="${2+(i>4?29:0)}" width="29" height="29" fill="${i<8?'#fff':'#ffe08a'}"/>`)}</g>${rep(8,i=>`<circle cx="${17.5+i%5*29}" cy="${16.5+(i>4?29:0)}" r="9" fill="#d42a3c"/>`)}<g font-size="22" font-weight="800" fill="#d42a3c" text-anchor="middle"><text x="104.500" y="53">?</text><text x="133.500" y="53">?</text></g></svg>`,why:'Pasangan yang menjadi sepuluh, bekal menjumlah melewati sepuluh.',tip:'Di rumah: buka beberapa jari. “Ada 7 jari. Berapa lagi supaya sepuluh?”',
+ make:l=>{const m=l>1?10:5,a=l>2?R(1,9):l>1?R(4,9):R(1,4);return{m,a,n:m-a,f:pick(FR),l}},
+ draw(q){const st=$('stage'),opt={n:q.n,m:q.m-1},kotak=frame(q.a,q.f,q.m);
+  st.innerHTML=(q.l>2?`<div class="cover">${kotak}<button class="lid">Intip</button></div><div class="eq">${q.a} + ? = ${q.m}</div>`:kotak);
+  const ks=[...st.querySelectorAll('.frame div')].slice(q.a),buka=()=>st.querySelector('.lid')?.remove(),pas=()=>{buka();ks.forEach(x=>{if(!x.firstElementChild)x.innerHTML=ic(q.f);x.classList.add('baru')});st.querySelector('.eq')?.remove();st.insertAdjacentHTML('beforeend',`<div class="eq in">${q.a} + ${q.n} = ${q.m}</div>`);win(`Betul! ${cap(W[q.a])} dan ${W[q.n]} jadi ${W[q.m]}.`)};
+  ks.forEach(x=>x.classList.add('ksg'));
+  if(q.l>1){if(q.l>2)st.querySelector('.lid').onclick=()=>{buka();tone(440)};say(q.l>2?`${cap(W[q.a])} ditambah berapa jadi sepuluh?`:`Ada ${W[q.a]} ${q.f}. Kurang berapa supaya penuh sepuluh?`);return choose(opt,'.ksg',pas,()=>{buka();ks.forEach(x=>x.classList.add('baru'))})}
+  /* tingkat 1: isi dulu kotaknya, baru jawab */
+  let k=q.a;$('act').innerHTML='';ks.forEach(x=>{x.innerHTML=`<button aria-label="Isi kotak dengan ${q.f}">+</button>`;x.firstChild.onclick=()=>{tok++;x.innerHTML=ic(q.f);x.classList.add('baru');k++;tone(330+k*35);speak(W[k]);if(k===q.m)later(900,()=>{say('Kotaknya penuh! Tadi tambah berapa?');choose(opt,'.ksg',pas)})}});
+  say(`Ada ${W[q.a]} ${q.f}. Sentuh kotak kosong sampai penuh.`)}},
+belasan:{t:'Belasan',lv:['Sampai 15','Susun belasan','Kotak tertutup'],c:'#1d4585',p:`<svg viewBox="0 0 150 84" style="height:100%;max-width:100%"><g stroke="#1d4585" stroke-width="2">${rep(10,i=>`<rect x="${4+i%5*15}" y="${5+(i>4?15:0)}" width="15" height="15" fill="#fff"/>`)}</g>${rep(10,i=>`<circle cx="${11.5+i%5*15}" cy="${12.5+(i>4?15:0)}" r="5" fill="#1d4585"/>`)}${rep(3,i=>`<circle cx="${100+i*17}" cy="20" r="6.500" fill="#d42a3c"/>`)}<text x="75" y="80" font-size="42" font-weight="800" text-anchor="middle" fill="#1d4585">1<tspan fill="#d42a3c">3</tspan></text></svg>`,why:'Bilangan 11–19 sebagai satu sepuluh dan beberapa satuan (nilai tempat).',tip:'Di rumah: ikat 10 sedotan jadi satu, lalu tambah satu per satu. “Sepuluh, sebelas, dua belas.”',
+ make:l=>{const k=l<2?R(1,5):R(1,9);return{k,n:10+k,f:pick(FR),l}},
+ draw(q){const st=$('stage'),penuh=frame(10,q.f,10),pas=()=>{st.querySelector('.eq')?.remove();st.insertAdjacentHTML('beforeend',`<div class="eq in">10 + ${q.k} = ${q.n}</div>`);win(`Betul! Sepuluh dan ${W[q.k]} jadi ${W[q.n]}.`)};
+  if(q.l!==2){st.innerHTML=`<div class="pdu">${q.l>2?'<div class="ttp" role="img" aria-label="Kotak tertutup isi sepuluh">10</div>':penuh}<div class="f2">${frame(q.k,q.f,10)}</div></div>`;say(q.l>2?`Kotak ini isinya sepuluh. Semuanya ada berapa ${q.f}?`:`Satu kotak penuh, isinya sepuluh. Semuanya ada berapa?`);return choose({n:q.n,m:19,s:10},'.f2 .cnt',pas)}
+  let b=0;st.innerHTML=`<div class="eq">${q.n}</div><div class="pdu">${penuh}<div class="f2">${frame(0,q.f,10)}</div></div>`;const c=[...st.querySelectorAll('.f2 .frame div')],kill=()=>{$('min').disabled=$('cek').disabled=!b;$('plus').disabled=b>9};
+  atur(ic(q.f),q.f,()=>{c[b++].innerHTML=ic(q.f,'cnt');kill();tone(330+b*35);speak(W[10+b])},()=>{c[--b].innerHTML='';kill();tone(300)},()=>{if(b===q.k)return pas();miss();say(`Ini ${W[10+b]}. Kita mau ${W[q.n]}, ${b<q.k?'tambah lagi':'kurangi ya'}.`)});
+  kill();say(`Buat ${W[q.n]}. Satu kotak sudah penuh sepuluh.`)}},
 langkah:{k:'pikir',t:'Langkah Tapo',c:'#2b5fb0',lv:['Satu arah','Satu belokan','Ada batu'],p:`${ic('muka')}<span style="width:24px;color:#2b5fb0">${arrow}</span><span style="width:24px;color:#2b5fb0">${arrow}</span>${ic('mangga')}`,why:'Menyusun urutan perintah, mencobanya, lalu memperbaiki yang keliru (dasar koding).',tip:'Di rumah: gantian jadi robot. “Maju dua langkah, belok, maju satu.” Kalau salah jalan, perbaiki perintahnya bersama.',
  make:l=>{if(l<2){const t=Math.random()<.5,b=Math.random()<.5,n=R(1,3),at=i=>t?[0,b?3-i:i]:[b?3-i:i,0];return{w:t?1:4,h:t?4:1,s:at(0),g:at(n),b:[],l}}
   const n=l>2?4:3;for(;;){const c=mix(Array.from({length:n*n},(_,i)=>[i%n,Math.floor(i/n)])),q={w:n,h:n,s:c[0],g:c[1],b:l>2?c.slice(2,6):[],l},j=jalur(q,q.s);if(j&&(l>2?j.length>3&&j.length<8:q.s[0]!==q.g[0]&&q.s[1]!==q.g[1]))return q}},
@@ -403,7 +454,18 @@ langkah:{k:'pikir',t:'Langkah Tapo',c:'#2b5fb0',lv:['Satu arah','Satu belokan','
     c=n;ke(c);tone(330+i*35);if(!same(c,q.g))return later(650,()=>maju(i+1));
     later(550,()=>{now=-1;lukis();st.querySelector(`[data-c="${c}"]`).innerHTML='';tp.classList.add('sampai');win(`Hore, Tapo sampai! ${cap(W[i+1])} langkah.`)})};
    lukis();later(200,()=>maju(0))};
-  ke(q.s);lukis();say(q.l>2?'Awas, ada batu. Susun panah supaya Tapo sampai ke mangga.':'Susun panah supaya Tapo sampai ke mangga, lalu sentuh Jalan.')}}
+  ke(q.s);lukis();say(q.l>2?'Awas, ada batu. Susun panah supaya Tapo sampai ke mangga.':'Susun panah supaya Tapo sampai ke mangga, lalu sentuh Jalan.')}},
+kelompok:{k:'pikir',t:'Kelompokkan',lv:['Warna','Bentuk','Campur'],c:'#0d7a63',p:`<svg viewBox="0 0 150 84" style="height:100%;max-width:100%"><g stroke="#3a1136" stroke-width="3" stroke-linejoin="round"><circle cx="28" cy="24" r="13" fill="#d42a3c"/><path d="M52 12 65 36H39z" fill="#d42a3c"/><rect x="87" y="13" width="23" height="23" fill="#2b5fb0"/><circle cx="125" cy="24" r="13" fill="#2b5fb0"/><path d="M8 42h62l-8 36H16z" fill="#d42a3c"/><path d="M80 42h62l-8 36H88z" fill="#2b5fb0"/></g></svg>`,why:'Memilah benda menurut satu ciri, dasar menghitung kelompok dan membaca data.',tip:'Di rumah: ajak anak memilah cucian. Kaus kaki di sini, baju di sana. Tanyakan, “Kenapa ini masuk ke sini?”',
+ make:l=>{const a=l>2?pick(['warna','bentuk','ukuran']):l>1?'bentuk':'warna',W3=Object.keys(WARNA),B3=Object.keys(BANGUN),ks=a==='ukuran'?mix(['besar','kecil']):mix(a==='warna'?W3:B3).slice(0,l>2?3:2),b=pick(B3),c=mix([...ks,...Array.from({length:l+3-ks.length},()=>pick(ks))]);
+  return{a,ks,z:c.map(x=>({x,warna:a==='warna'?x:pick(W3),bentuk:a==='bentuk'?x:l<2?b:pick(B3),ukuran:a==='ukuran'?x:'besar'}))}},
+ draw(q){let i=0;const st=$('stage'),gb=(z,c)=>bangun(z.bentuk,WARNA[z.warna],z.ukuran==='kecil'?.45:1,c);$('act').innerHTML='';
+  st.innerHTML=`<div class="antre"></div><div class="kel" style="--n:${q.ks.length}">${q.ks.map(x=>`<button aria-label="Keranjang ${x}"><span></span><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M8 14h104L98 80H22z" fill="${q.a==='warna'?WARNA[x]:'#d9a05e'}" stroke="#3a1136" stroke-width="4" stroke-linejoin="round"/><rect x="2" y="4" width="116" height="14" rx="7" fill="${q.a==='warna'?WARNA[x]:'#b8712c'}" stroke="#3a1136" stroke-width="4"/>${q.a==='warna'?'':`<svg x="35" y="24" width="50" height="50">${bangun(q.a==='bentuk'?x:'lingkaran','#fff',x==='kecil'?.45:1)}</svg>`}</svg></button>`).join('')}</div>`;
+  const an=st.querySelector('.antre'),lukis=()=>{an.innerHTML=q.z.slice(i).map(z=>gb(z)).join('')};
+  st.querySelectorAll('.kel button').forEach((b,j)=>b.onclick=()=>{if(C.done)return;tok++;const z=q.z[i];b.classList.remove('off');
+   if(q.ks[j]!==z.x){void b.offsetWidth;b.classList.add('off');miss();return say(`Lihat ${q.a}nya. Ini ${z.x}.`)}
+   b.firstChild.insertAdjacentHTML('beforeend',gb(z));i++;lukis();if(i<q.z.length){tone(440,554);return speak(z.x)}
+   win(`Betul! Semua sudah dikelompokkan menurut ${q.a}.`)});
+  lukis();say(`Kelompokkan menurut ${q.a}. Sentuh keranjang yang cocok.`)}}
 };
 
 const show=v=>{document.body.classList.toggle('tenang',v==='rak'||v==='kerja');for(const i of['home','play','end','rak','kerja'])$(i).hidden=i!==v;scrollTo(0,0)};

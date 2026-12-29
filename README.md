@@ -1,8 +1,8 @@
 # Kebun Angka Tapo (PWA)
 
 Isi:
-- Petak **Angka**: sembilan permainan Singapore Math: hitung buah, lihat cepat, pasangan angka, mana lebih banyak, lanjutkan pola, cerita Tapo, kereta angka, timbangan Tapo, ukur panjang.
-- Petak **Pikir dan Rasa**: Langkah Tapo (menyusun panah, dasar koding).
+- Petak **Angka**: dua belas permainan Singapore Math: hitung buah, lihat cepat, pasangan angka, mana lebih banyak, lanjutkan pola, cerita Tapo, kereta angka, timbangan Tapo, ukur panjang, bagi rata, penuhkan sepuluh, belasan.
+- Petak **Pikir dan Rasa**: Langkah Tapo (menyusun panah, dasar koding) dan Kelompokkan (memilah warna, bentuk, ukuran).
 - **Rak Tapo**: angka ampelas, kotak gelendong, kartu dan koin, laci bentuk, tangram, silinder, tablet warna, kotak bunyi, huruf ampelas, kotak suku kata. Isinya bisa dipilih di halaman "Untuk orang tua".
 
 Berkas statis, tanpa proses build. Unggah seluruh isi folder ini ke hosting, di root domain, subdomain, atau subfolder.
